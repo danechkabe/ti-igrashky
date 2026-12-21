@@ -7,7 +7,7 @@
 <meta name="description" content="Авторські в'язані коти Ті, черепахи, овечки й лисички ручної роботи від Тані з Києва. Готові іграшки з доставкою, майстер-класи та курс в'язання гачком.">
 <meta property="og:title" content="ti.igrashky — іграшки з характером">
 <meta property="og:description" content="Авторські в'язані іграшки ручної роботи. Забери готову або зв'яжи таку саму за майстер-класом.">
-<meta property="og:image" content="img/hero-p14.jpg">
+<meta property="og:image" content="img/tata.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='20' cy='32' rx='13' ry='17' fill='%23fff' stroke='%231D1916' stroke-width='5'/%3E%3Cellipse cx='44' cy='32' rx='13' ry='17' fill='%23fff' stroke='%231D1916' stroke-width='5'/%3E%3Ccircle cx='22' cy='26' r='5' fill='%231D1916'/%3E%3Ccircle cx='46' cy='26' r='5' fill='%231D1916'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@ nav.main a{opacity:.8}nav.main a:hover{opacity:1;color:var(--orange)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 610px;gap:20px;padding-top:30px;min-height:720px;position:relative}
 .kicker{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 .kicker b{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
-h1{font-family:Unbounded;font-weight:900;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-3px;margin-top:34px}
+h1{font-family:Unbounded;font-weight:900;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-3px;margin-top:40px}
 h1 .o{color:var(--orange)} h1 .nw{white-space:nowrap}
 .script{font-family:Caveat;font-weight:700;font-size:46px;color:var(--orange);transform:rotate(-3deg);display:inline-block;margin:6px 0 0 8px}
 .lead{font-size:19px;line-height:1.55;max-width:520px;margin-top:22px;color:#3A332D}
@@ -207,10 +207,46 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 .pay-note{margin-top:22px;font-size:15px;color:var(--muted);line-height:1.55}
 .pay-note b{color:var(--ink)}
 
-/* hero: картки по черзі показують усі іграшки */
-.collage .card img,.collage .card .tag,.collage .card .price{transition:opacity .45s ease}
-.collage .card.fade img,.collage .card.fade .tag,.collage .card.fade .price{opacity:0}
-.collage .card{cursor:pointer}
+/* hero: сцена з вирізаних іграшок */
+.stage{position:relative;height:690px}
+.stage-in{position:relative;width:610px;height:690px}
+.stage .sticker{left:auto;right:10px;top:560px;width:118px;height:118px;font-size:12px}
+.toy{position:absolute;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 22px 20px rgba(60,35,10,.28));animation:bob 5.5s ease-in-out infinite;transform-origin:50% 100%;transition:scale .2s}
+.toy:hover{scale:1.05}
+.toy img{width:100%;height:auto}
+.toy .pt{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%) rotate(-3deg);background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:12px;white-space:nowrap;font-family:Manrope}
+.toy .pt b{font-family:Unbounded;margin-right:6px}
+.t1{width:290px;left:160px;top:30px;z-index:3}
+.t2{width:190px;left:405px;top:90px;z-index:2;animation-delay:-1.4s}.t2 .pt{background:var(--violet)}
+.t3{width:270px;left:0;top:450px;z-index:4;animation-delay:-2.8s}.t3 .pt{background:var(--mint)}
+.t4{width:210px;left:-10px;top:150px;z-index:2;animation-delay:-4s}.t4 .pt{background:var(--pink)}
+.t5{width:150px;left:300px;top:470px;z-index:5;animation-delay:-2s}.t5 .pt{background:var(--orange)}
+.t1 .pt{bottom:auto;top:250px;left:auto;right:-40px;transform:rotate(4deg)}
+@media (max-width:1300px) and (min-width:761px){.stage-in{transform:scale(.82);transform-origin:100% 0;margin-left:auto}.hero{grid-template-columns:minmax(0,1fr) 500px}.stage{height:580px}}
+@keyframes bob{0%,100%{rotate:-2deg;translate:0 0}50%{rotate:2deg;translate:0 -6px}}
+
+/* вікно іграшки з галереєю */
+.pmodal .pbox{background:var(--cream);border-radius:30px;max-width:1000px;width:100%;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;max-height:92vh;position:relative}
+.gal{position:relative;background:var(--ink);min-height:0}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none;scroll-behavior:smooth}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;width:100%;height:100%;max-height:92vh;object-fit:cover;scroll-snap-align:center}
+.garr{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:26px;line-height:1;cursor:pointer;font-family:inherit}
+.garr.l{left:12px}.garr.r{right:12px}
+.gdots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.gdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}.gdots i.on{background:#fff}
+.pinfo{padding:40px 36px 32px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.pinfo h3{font-family:Unbounded;font-weight:900;font-size:32px;line-height:1.05;letter-spacing:-1px;padding-right:40px}
+.pinfo .ptext{font-size:16.5px;line-height:1.65;color:#3A332D;white-space:pre-line}
+.pinfo .pfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px}
+.pinfo .pr{font-family:Unbounded;font-weight:700;font-size:28px}
+.pinfo .meta{font-family:Caveat;font-size:28px;color:var(--orange);font-weight:700}
+.pmodal .close{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.prod{cursor:pointer}
+.prod .ph.cut{background:var(--bg,#FFE3CC)}
+.prod .ph.cut img{object-fit:contain;padding:14px;filter:drop-shadow(0 14px 12px rgba(60,35,10,.22));transition:transform .25s}
+.prod:hover .ph.cut img{transform:scale(1.05) rotate(-2deg)}
+.prod .more{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;padding:6px 10px;border-radius:10px}
 
 /* відгуки */
 .rv-nav{display:flex;gap:10px}
@@ -242,12 +278,12 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   .lead{font-size:16px;margin-top:14px}
   .cta{margin-top:22px;gap:10px} .cta .btn{padding:16px 22px;font-size:16px;width:100%}
   .trust{gap:16px;margin-top:24px} .trust b{font-size:19px} .trust div{font-size:12px}
-  .collage{display:none}
-  .mobile-strip{display:block;margin:24px -20px 0;padding:6px 0 30px;overflow:hidden}
-  .mobile-strip .row{display:flex;gap:14px;width:max-content;animation:run 45s linear infinite;padding-left:14px}
-  .mobile-strip .card{position:relative;flex:0 0 150px;height:200px;transform:rotate(-2deg)}
-  .mobile-strip .card:nth-child(even){transform:rotate(3deg)}
-  .mobile-strip .card .tag{font-size:11px;padding:6px 10px;left:10px;bottom:-14px}.mobile-strip .card .tag b{font-size:11px}
+  .stage{height:400px;margin-top:10px}
+  .stage-in{transform:scale(.57);transform-origin:0 0;left:50%;margin-left:-174px}
+  .pmodal{padding:0;align-items:flex-end}
+  .pmodal .pbox{grid-template-columns:1fr;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;display:block}
+  .gal{height:62vh}.gtrack img{max-height:none}
+  .pinfo{padding:24px 20px 28px;overflow:visible}.pinfo h3{font-size:26px}.pinfo .pr{font-size:24px}
   .ticker .row{font-size:16px}
   .sec{padding-top:80px}
   .sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:26px}
@@ -289,7 +325,6 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 <div class="wrap">
   <section class="hero">
     <div>
-      <div class="kicker"><b></b>Київ · ручна робота · 12 років</div>
       <h1>Іграшки<br><span class="nw">з характер<span class="o">ом</span></span></h1>
       <div class="script">…і характерні іграшки</div>
       <p class="lead">Авторські в'язані коти, овечки й черепахи від Тані. Забери готового друга з доставкою за 1–2 дні — або зв'яжи такого самого за моїм майстер-класом.</p>
@@ -302,18 +337,18 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
         <div><b>23 тис.</b>друзів в Instagram</div>
         <div><b>1–2 дні</b>Новою поштою</div>
       </div>
-      <div class="mobile-strip" id="mstrip"></div>
     </div>
 
-    <!-- картки нижче JS по черзі перемикає на всі іграшки з каталогу -->
-    <div class="collage" aria-hidden="true">
+    <!-- сцена з вирізаних іграшок; клік відкриває картку іграшки -->
+    <div class="stage"><div class="stage-in">
       <div class="blob b1"></div><div class="blob b2"></div>
       <div class="sticker"><div><span>🎁</span>встигни<br>до Нового<br>року</div></div>
-      <div class="card c1"><img src="img/hero-p14.jpg" alt=""><div class="price">від 600 ₴</div><div class="tag"><b>Кіт Ті</b>у светрі з характером</div></div>
-      <div class="card c2"><img class="bottom" src="img/hero-p23.jpg" alt=""><div class="price">від 600 ₴</div><div class="tag"><b>Кіт Ті</b>рожевий</div></div>
-      <div class="card c3"><img src="img/hero-p11.jpg" alt=""><div class="price">500 ₴</div><div class="tag"><b>Овечка</b>символ 2027</div></div>
-      <div class="card c4"><img src="img/hero-p49.jpg" alt=""><div class="price">1800 ₴</div><div class="tag"><b>Черепаха</b>для обіймів</div></div>
-    </div>
+      <button class="toy t4" data-id="fly"><img src="img/cut/fly.webp" alt="Муха"><span class="pt"><b>Муха</b>700 ₴</span></button>
+      <button class="toy t2" data-id="pony"><img src="img/cut/pony.webp" alt="Коник Пончик"><span class="pt"><b>Пончик</b>1800 ₴</span></button>
+      <button class="toy t1" data-id="ti"><img src="img/cut/ti.webp" alt="Котик Ті"><span class="pt"><b>Котик Ті</b>від 600 ₴</span></button>
+      <button class="toy t3" data-id="turtle"><img src="img/cut/turtle.webp" alt="Черепаха"><span class="pt"><b>Черепаха</b>1800 ₴</span></button>
+      <button class="toy t5" data-id="chick"><img src="img/cut/chick.webp" alt="Курча"><span class="pt"><b>Курча</b>700 ₴</span></button>
+    </div></div>
   </section>
 </div>
 
@@ -382,7 +417,7 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   <!-- ПРО ТАНЮ -->
   <section class="sec" id="about">
     <div class="about">
-      <div class="photo"><img src="img/p87.jpg" alt="Таня з котами Ті" loading="lazy"><div class="sign">Таня, Мати Котів</div></div>
+      <div class="photo"><img src="img/tata.jpg" alt="Таня з двома Котиками Ті" loading="lazy"><div class="sign">Таня, Мати Котів</div></div>
       <div>
         <span class="eyebrow">про мене</span>
         <h2>Привіт, я Таня. В'яжу котів з характером</h2>
@@ -457,6 +492,14 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
     <p class="hint" id="mHint"></p>
   </div>
 </div>
+<div class="modal pmodal" id="pmodal" role="dialog" aria-modal="true">
+  <div class="pbox">
+    <button class="close" aria-label="Закрити">×</button>
+    <div class="gal"><div class="gtrack" id="gTrack"></div><button class="garr l" aria-label="Попереднє фото">‹</button><button class="garr r" aria-label="Наступне фото">›</button><div class="gdots" id="gDots"></div></div>
+    <div class="pinfo"><span class="meta" id="pMeta"></span><h3 id="pName"></h3><div class="ptext" id="pText"></div><div class="sizes" id="pSizes"></div>
+      <div class="pfoot"><div class="pr" id="pPrice"></div><button class="btn primary" id="pOrder">Замовити</button></div></div>
+  </div>
+</div>
 <button class="collapse-bar" id="collapseBar" type="button">Згорнути список<span>↑</span></button>
 
 <script>
@@ -470,61 +513,100 @@ const LINKS = {
   youtube:      'https://www.youtube.com/@ti.igrashky',
   patterns:     'https://tiigrashkypattern.wayforpay.shop/'   // англ. магазин МК (тільки посилання в підвалі)
 };
-/* Іграшки. Перші 4 видно одразу, решта — за кнопкою «Показати ще».
-   wfp: посилання на оплату WayForPay (з кабінету WayForPay → «Посилання на оплату»), тоді з'явиться кнопка «Оплатити карткою». */
+/* Іграшки. Перші 4 видно одразу, решта — за «Показати ще».
+   img — вирізана іграшка (PNG/WebP), g — скільки фото в галереї img/g/<id>-0.jpg…, text — опис у вікні іграшки.
+   wfp: посилання на оплату WayForPay, тоді з'явиться кнопка «Оплатити карткою». */
 const PRODUCTS = [
-  {id:'ti', cat:'cats', name:'Котик Ті', img:'img/p3.jpg', desc:'Авторський кіт з довгими лапками-помпонами. Найпопулярніший.',
-   sizes:[['15 см',600],['25 см',900],['35 см',1350],['50 см',3000]], def:2, badge:'хіт'},
-  {id:'turtle', cat:'animals', name:'Черепаха-обнімашка', img:'img/t/turtle.jpg', desc:'~40 см (голова + панцир). Іграшка, подушка й декор на диван.',
+  {id:'ti', cat:'cats', name:'Котик Ті', img:'img/cut/ti.webp', g:8, badge:'хіт',
+   desc:'Авторський кіт з довгими лапками-помпонами. Найпопулярніший.',
+   text:'Мої авторські Котики Ті 😻 Придумали їх разом з мамою понад 12 років тому, і відтоді кожен трохи інший: хтось дивується всьому, хтось дивиться з підозрою 😂\n\nПлюшева пряжа, очі на безпечному кріпленні, довгі лапки-помпони. Можна лежачого або сидячого.\n\n45 і 55 см — це вже Коти-Гіганти: для обіймів, котячої підтримки за компом і як подушка 🧡',
+   sizes:[['15 см',600],['25 см',900],['35 см',1350],['45 см',2500],['50 см',3000],['55 см',3500]], def:2},
+  {id:'turtle', cat:'animals', name:'Черепаха-обнімашка', img:'img/cut/turtle.webp', g:6, bg:'#D5F3EE',
+   desc:'~40 см (голова + панцир). Іграшка, подушка й декор на диван.',
+   text:'Черепашки, які дарують затишок 😍\n\nНіколи не думала, що одне замовлення нетипової для мене іграшки переросте у потік замовлень 🐢\n\n~40 см в довжину (голова + панцир). Іграшка, подушка-обнімашка і декор на диван одночасно. Колір панцира й тіла можна обрати.',
    sizes:[['~40 см',1800]]},
-  {id:'pony', cat:'animals', name:'Коник Пончик', img:'img/t/pony.jpg', desc:'30 × 30 × 15 см. Різні кольори.',
+  {id:'pony', cat:'animals', name:'Коник Пончик', img:'img/cut/pony.webp', g:5, bg:'#FFE0EC',
+   desc:'30 × 30 × 15 см. Різні кольори.',
+   text:'Коники Пончики 🍩 Плюшеві, м\'якенькі й трохи кумедні.\n\n30 × 30 × 15 см, стоять самі. Є чорний з гривкою-зеброю, червоний, рожевий з ріжком — або зв\'яжу твій колір.\n\nЇдуть у новорічному пакуванні 🎁',
    sizes:[['30 см',1800]]},
-  {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/t/sheep.jpg', desc:'Брелок — символ 2027 року. Кількість обмежена.',
-   sizes:[['брелок',500]], badge:'2027'},
-  {id:'giant', cat:'cats', name:'Котик-гігант', img:'img/p95.jpg', desc:'Великий кіт для обіймів, подушка й декор.',
-   sizes:[['45 см',2500],['55 см',3500]]},
-  {id:'fox', cat:'animals', name:'Лисичка', img:'img/t/fox.jpg', desc:'Домашня лисичка ~55 см зростом.',
+  {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/cut/sheep.webp', g:5, badge:'2027', bg:'#E5DEFF',
+   desc:'Брелок — символ 2027 року. Кількість обмежена.',
+   text:'Символ 2027 року — Кізоньки та Барашки (чи козли/барани/вівці 😂)\n\nБрелок на сумку, ключі чи ялинку. Кожен у подарунковому пакуванні 🎁\n\nКількість обмежена!',
+   sizes:[['брелок',500]]},
+  {id:'fox', cat:'animals', name:'Лисичка', img:'img/cut/fox.webp', g:2,
+   desc:'Домашня лисичка ~55 см зростом.',
+   text:'Домашня Лисичка 😍\n\n~55 см зростом, з пухнастим хвостом і хитрим поглядом. Ось така магія — вийшла неймовірна, як на мене 🦊',
    sizes:[['~55 см',2500]]},
-  {id:'fly', cat:'animals', name:'Муха', img:'img/t/fly.jpg', desc:'Яскрава пухнаста муха ~30 см, від якої не хочеться тікати.',
+  {id:'fly', cat:'animals', name:'Муха', img:'img/cut/fly.webp', g:5, bg:'#E5DEFF',
+   desc:'Яскрава пухнаста муха ~30 см.',
+   text:'А у вас вдома вже живе така Муха? 🪰💜💛\n\nЯскрава, пухнаста і зовсім не схожа на тих, від яких хочеться тікати 😄\n\n~30 см. Ця Муха точно знає, як привернути до себе увагу.',
    sizes:[['~30 см',700]]},
-  {id:'keycat', cat:'keys', name:'Котик-брелок', img:'img/t/keycat.jpg', desc:'Маленький Котик Ті на сумку чи ключі.',
+  {id:'keycat', cat:'keys', name:'Котик-брелок', img:'img/cut/keycat.webp', g:2, bg:'#FFE0EC',
+   desc:'Маленький Котик Ті на сумку чи ключі.',
+   text:'Маленькі Котики Ті на брелоку 😻\n\nЯкі Коти — такі і співи 😂 Чіпляй на сумку, рюкзак чи ключі, і настрій завжди з тобою.',
    sizes:[['брелок',650]]},
-  {id:'tree', cat:'keys', name:'Ялинкова прикраса', img:'img/t/tree.jpg', desc:'Вінок з котиком — на ялинку чи двері.',
-   sizes:[['прикраса',600]], badge:'новий рік'},
-  {id:'miau', cat:'cats', name:'Котик МяуМяу', img:'img/t/miau.jpg', desc:'Кожен в єдиному екземплярі, може повторитись тільки колір.',
+  {id:'tree', cat:'keys', name:'Ялинкова прикраса', img:'img/cut/tree.webp', g:3, badge:'новий рік', bg:'#D5F3EE',
+   desc:'Вінок з котиком — на ялинку чи двері.',
+   text:'Ялинкові прикраси — те, що треба 😂\n\nВінок з котиком, червоний бантик і петелька, щоб повісити на ялинку чи двері. Ідеально до подарунка 🎄',
+   sizes:[['прикраса',600]]},
+  {id:'mini', cat:'keys', name:'Міні-брелоки', img:'img/cut/mini.webp', g:6,
+   desc:'Зайчики, котики, пінгвіни — поміщаються в долоні.',
+   text:'Брелочки 😍 Коли це ви бачили у мене стільки маленьких іграшок? 😂\n\nЗайчики, котики, пінгвіни — поміщаються в долоні. Кожен у подарунковому пакуванні 🎁',
+   sizes:[['брелок',400]]},
+  {id:'miau', cat:'cats', name:'Котик МяуМяу', img:'img/cut/miau.webp', g:6, bg:'#E5DEFF',
+   desc:'Кожен в єдиному екземплярі, може повторитись тільки колір.',
+   text:'Серія МяуМяу 😍 Це кохання з першого погляду, а ці очі… УНІКАЛЬНІ 👌\n\nКотики всі в єдиному екземплярі, може повторюватись тільки кольорова гама. Тож така іграшка буде тільки у тебе.\n\n~40 см ростом.',
    sizes:[['~40 см',1500]]},
-  {id:'duck', cat:'animals', name:'Містер Утя', img:'img/t/duck.jpg', desc:'Дуже м\'яка качечка ~30 см.',
+  {id:'bunny', cat:'animals', name:'Зайка МіМі', img:'img/cut/bunny.webp', g:5, bg:'#FFE0EC',
+   desc:'Довгі вушка, ~28 см. Різні кольори.',
+   text:'Зайка МіМі 🐰\n\nПерші іграшки, які я створила, були саме Зайки. З досвідом я вирішила створити свою, оригінальну — і так з\'явилась МіМі ❤️\n\nДовгі вушка, м\'якенький животик, ~28 см. Різні кольори.',
+   sizes:[['~28 см',850]]},
+  {id:'duck', cat:'animals', name:'Містер Утя', img:'img/cut/duck.webp', g:4, bg:'#D5F3EE',
+   desc:'Дуже м\'яка качечка ~30 см.',
+   text:'Новий мешканець Світу Ті — Містер Утя 😍🦆\n\nХапай, поки інші не вхопили 😂 Дуже м\'яка іграшка ~30 см ростом, з чубчиком і помаранчевим дзьобиком.',
    sizes:[['~30 см',550]]},
-  {id:'chick', cat:'animals', name:'Курча', img:'img/t/chick.jpg', desc:'~20 см + 5 см лапки.',
+  {id:'chick', cat:'animals', name:'Курча', img:'img/cut/chick.webp', g:1,
+   desc:'~20 см + 5 см лапки.',
+   text:'І таке буває 😂 Коли запитують щось цікавеньке, я в\'яжу Курча 🐥\n\n~20 см ростом + 5 см лапки.',
    sizes:[['~20 см',700]]},
-  {id:'mini', cat:'keys', name:'Міні-брелоки', img:'img/t/mini.jpg', desc:'Зайчики, котики, пінгвіни — маленькі, на сумку чи рюкзак.',
-   sizes:[['брелок',400]]}
+  {id:'hippo', cat:'animals', name:'Бегемотик Беггі', img:'img/cut/hippo.webp', g:1, bg:'#E5DEFF',
+   desc:'Пухкенький бегемотик ~25 см.',
+   text:'Бегемотик Беггі 😍\n\nПухкенький, ~25 см, з маленькими вушками. Обіймається ідеально.\n\nХочеш зв\'язати сама? Є майстер-клас 😉',
+   sizes:[['~25 см',750]]},
+  {id:'bee', cat:'cats', name:'КотоБджола', img:'img/cut/bee.webp', g:1, bg:'#FFF1BF',
+   desc:'Котик Ті, який вирішив, що він бджілка. ~35 см.',
+   text:'КотоБджола 🐝\n\nКоли Котик Ті вирішив, що він бджілка 😂 ~35 см ростом.\n\nЦей вже знайшов свій дім, але схожого зв\'яжу під замовлення.',
+   sizes:[['~35 см',1300]]},
+  {id:'pumpkin', cat:'cats', name:'КітГарбуз', img:'img/cut/pumpkin.webp', g:1, bg:'#FFE0EC',
+   desc:'~35 см + довгі ніжки. Під замовлення.',
+   text:'КітГарбуз 🎃 Ідеальний подарунок і прикраса на Halloween знайдено!\n\n~35 см + 15 см ніжки. Був в єдиному екземплярі — схожого зв\'яжу під замовлення.',
+   sizes:[['~35 см',1300]]}
 ];
 const CATS = [['all','Усі'],['cats','Коти'],['animals','Інші звірі'],['keys','Брелоки й прикраси']];
 
 /* Майстер-класи (PDF на пошту). Ціни в гривнях — з постів Тані; без гривневої ціни — перераховано з $ */
 const MKS = [
-  {id:'mk-ti', name:'Кіт Ті', img:'img/mk/ti.jpg', lang:'укр · eng · deu', badge:'хіт',
+  {id:'mk-ti', name:'Кіт Ті', img:'img/cut/mk-627452.webp', lang:'укр · eng · deu', badge:'хіт',
    desc:'Лежачий і сидячий кіт за однією схемою. Детальний опис, фото процесу і 5 відео.',
    sizes:[['25 см',150],['35 см',150],['50 см',150],['2 розміри',250],['3 розміри',310]], def:4},
-  {id:'mk-ti-video', name:'Кіт Ті · відео-МК', img:'img/mk/tivideo.jpg', lang:'укр', badge:'для новачків',
+  {id:'mk-ti-video', name:'Кіт Ті · відео-МК', img:'img/cut/mk-tivideo.webp', lang:'укр', badge:'для новачків',
    desc:'Уроки в\'язання з нуля + відео створення кота від першої петлі + PDF-схема. Доступ назавжди.',
    sizes:[['відео',800]]},
-  {id:'mk-pony', name:'Коник Пончик', img:'img/mk/627521.jpg', lang:'укр · eng',
+  {id:'mk-pony', name:'Коник Пончик', img:'img/cut/mk-627521.webp', lang:'укр · eng',
    desc:'19 сторінок, 22 фото і 8 відео процесу.', sizes:[['PDF',300]]},
-  {id:'mk-beggi', name:'Бегемотик Беггі', img:'img/mk/627522.jpg', lang:'укр · eng',
+  {id:'mk-beggi', name:'Бегемотик Беггі', img:'img/cut/mk-627522.webp', lang:'укр · eng',
    desc:'Бегемотик ~25 см. 19 сторінок, 28 фото і 8 відео.', sizes:[['PDF',280]]},
-  {id:'mk-bunny', name:'Зайка МіуМіу', img:'img/mk/627520.jpg', lang:'укр · eng',
+  {id:'mk-bunny', name:'Зайка МіуМіу', img:'img/cut/mk-627520.webp', lang:'укр · eng',
    desc:'23 сторінки детального опису і 36 фото процесу.', sizes:[['PDF',200]]},
-  {id:'mk-miau', name:'Котик МяуМяу', img:'img/mk/miau.jpg', lang:'укр',
+  {id:'mk-miau', name:'Котик МяуМяу', img:'img/cut/mk-miau.webp', lang:'укр',
    desc:'Котик з великими очима, ~35–40 см.', sizes:[['PDF',250]]},
-  {id:'mk-joey', name:'Котик Джоуі', img:'img/mk/677850.jpg', lang:'eng',
+  {id:'mk-joey', name:'Котик Джоуі', img:'img/cut/mk-677850.webp', lang:'eng',
    desc:'17 сторінок, 27 фото процесу і відео.', sizes:[['PDF',250]]},
-  {id:'mk-wolf', name:'Вовк і Лис', img:'img/mk/664970.jpg', lang:'eng',
+  {id:'mk-wolf', name:'Вовк і Лис', img:'img/cut/mk-664970.webp', lang:'eng',
    desc:'Дві іграшки за одним описом. 23 сторінки, 20 фото процесу.', sizes:[['PDF',210]]},
-  {id:'mk-pig', name:'Хрюня', img:'img/mk/627974.jpg', lang:'укр · eng',
+  {id:'mk-pig', name:'Хрюня', img:'img/cut/mk-627974.webp', lang:'укр · eng',
    desc:'18 сторінок, 24 фото процесу.', sizes:[['PDF',100]]},
-  {id:'mk-frog', name:'Жабеня', img:'img/mk/627523.jpg', lang:'укр · eng',
+  {id:'mk-frog', name:'Жабеня', img:'img/cut/mk-627523.webp', lang:'укр · eng',
    desc:'15 сторінок, 16 фото процесу.', sizes:[['PDF',100]]}
 ];
 
@@ -557,12 +639,14 @@ const minPrice=p=>Math.min(...p.sizes.map(s=>s[1]));
 function card(p,kind){
   let sel=p.def||0;
   const el=document.createElement('article');el.className='prod'+(kind==='mk'?' mk':'');
-  el.innerHTML=`<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}${p.lang?`<span class="lang">${p.lang}</span>`:''}</div>
+  const isCut=p.img.includes('/cut/');
+  el.innerHTML=`<div class="ph${isCut?' cut':''}" style="--bg:${p.bg||(kind==='mk'?'#E5DEFF':'#FFE3CC')}"><img src="${p.img}" alt="${p.name}" loading="lazy">${kind!=='mk'&&p.g?'<span class="more">'+p.g+' фото →</span>':''}${p.badge?`<span class="badge">${p.badge}</span>`:''}${p.lang?`<span class="lang">${p.lang}</span>`:''}</div>
     <div class="body">${kind==='mk'?'<span class="meta">майстер-клас</span>':''}<h3>${p.name}</h3><div class="desc">${p.desc}</div>
     ${p.sizes.length>1?`<div class="sizes">${p.sizes.map((s,i)=>`<button class="size${i===sel?' on':''}" data-i="${i}">${s[0]}</button>`).join('')}</div>`:''}
     <div class="foot"><div class="pr"><small>${p.sizes.length>1?'':p.sizes[0][0]}</small><span class="v">${fmt(p.sizes[sel][1])}</span></div>
     <button class="btn primary small">${kind==='mk'?'Купити':'Замовити'}</button></div></div>`;
   el.querySelectorAll('.size').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;el.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.v').textContent=fmt(p.sizes[sel][1]);});
+  if(kind!=='mk') el.onclick=e=>{if(!e.target.closest('button'))openProduct(p);};
   el.querySelector('.foot .btn').onclick=()=>openOrder(`${kind==='mk'?'Майстер-клас «'+p.name+'»':p.name}${p.sizes.length>1?' · '+p.sizes[sel][0]:''} — ${fmt(p.sizes[sel][1])}`,p.wfp,kind);
   return el;
 }
@@ -610,43 +694,50 @@ toys.render();
 /* майстер-класи */
 makeList(document.getElementById('mkgrid'),document.getElementById('mkMore'),document.getElementById('learn'),()=>MKS,'mk','Згорнути майстер-класи').render();
 
-/* ---- hero: 4 картки по черзі показують усі іграшки ---- */
-const heroCards=[...document.querySelectorAll('.collage .card')];
-const heroPool=PRODUCTS.filter(p=>p.img);
-let heroIdx=0,slot=0;
-function heroFill(c,p){
-  c.querySelector('img').src=p.img;c.querySelector('img').classList.remove('bottom');
-  c.querySelector('.tag').innerHTML=`<b>${p.name}</b>${p.sizes.length>1?p.sizes[0][0].replace(' см','')+'–'+p.sizes[p.sizes.length-1][0]:p.sizes[0][0]}`;
-  c.querySelector('.price').textContent=(p.sizes.length>1?'від ':'')+fmt(minPrice(p));
-  c.dataset.id=p.id;
-}
-heroCards.forEach(c=>c.onclick=()=>{const p=PRODUCTS.find(x=>x.id===c.dataset.id);if(p)openOrder(`${p.name} — ${(p.sizes.length>1?'від ':'')+fmt(minPrice(p))}`,p.wfp,'toy');else location.hash='#toys';});
-heroPool.forEach(p=>new Image().src=p.img);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  setInterval(()=>{if(document.hidden)return;
-    const c=heroCards[slot];const shown=heroCards.map(x=>x.dataset.id);
-    let p;do{p=heroPool[heroIdx++%heroPool.length];}while(shown.includes(p.id));
-    c.classList.add('fade');setTimeout(()=>{heroFill(c,p);c.classList.remove('fade');},450);
-    slot=(slot+1)%heroCards.length;
-  },2600);
-}
-/* мобільна стрічка: безкінечна, з усіма іграшками */
-const ms=document.getElementById('mstrip');
-const stripHtml=heroPool.map((p,i)=>`<a class="card" href="#toys"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="tag" style="background:${['var(--ink)','var(--violet)','var(--mint)','var(--orange)'][i%4]}"><b>${p.name}</b>${(p.sizes.length>1?'від ':'')+fmt(minPrice(p))}</div></a>`).join('');
-ms.innerHTML=`<div class="row">${stripHtml}${stripHtml}</div>`;
+/* ---- hero: клік по іграшці відкриває її картку ---- */
+document.querySelectorAll('.toy').forEach(t=>t.onclick=()=>{const p=PRODUCTS.find(x=>x.id===t.dataset.id);if(p)openProduct(p);});
 
-/* ---- відгуки: карусель ---- */
+/* ---- вікно іграшки: галерея + опис ---- */
+const pm=document.getElementById('pmodal'),gT=document.getElementById('gTrack'),gD=document.getElementById('gDots');
+let pSel=0,pCur=null;
+function openProduct(p){
+  pCur=p;pSel=p.def||0;
+  const pics=p.g?Array.from({length:p.g},(_,i)=>`img/g/${p.id}-${i}.jpg`):[p.img];
+  gT.innerHTML=pics.map((u,i)=>`<img src="${u}" alt="${p.name}, фото ${i+1}"${i?' loading="lazy"':''}>`).join('');
+  gT.scrollLeft=0;
+  gD.innerHTML=pics.length>1?pics.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
+  pm.querySelectorAll('.garr').forEach(b=>b.hidden=pics.length<2);
+  document.getElementById('pMeta').textContent=({cats:'коти',animals:'звірята',keys:'брелоки й прикраси'})[p.cat]||'';
+  document.getElementById('pName').textContent=p.name;
+  document.getElementById('pText').textContent=p.text||p.desc;
+  const sz=document.getElementById('pSizes');
+  sz.innerHTML=p.sizes.length>1?p.sizes.map((x,i)=>`<button class="size${i===pSel?' on':''}" data-i="${i}">${x[0]}</button>`).join(''):`<span class="size on">${p.sizes[0][0]}</span>`;
+  sz.querySelectorAll('button.size').forEach(b=>b.onclick=()=>{pSel=+b.dataset.i;sz.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));pPrice();});
+  pPrice();pm.classList.add('open');document.body.style.overflow='hidden';
+}
+function pPrice(){document.getElementById('pPrice').textContent=fmt(pCur.sizes[pSel][1]);}
+function closeProduct(){pm.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('pOrder').onclick=()=>{const p=pCur;closeProduct();openOrder(`${p.name}${p.sizes.length>1?' · '+p.sizes[pSel][0]:''} — ${fmt(p.sizes[pSel][1])}`,p.wfp,'toy');};
+pm.addEventListener('click',e=>{if(e.target===pm||e.target.classList.contains('close'))closeProduct();});
+pm.querySelector('.garr.l').onclick=()=>gT.scrollBy({left:-gT.clientWidth});
+pm.querySelector('.garr.r').onclick=()=>{if(gT.scrollLeft+gT.clientWidth>=gT.scrollWidth-5)gT.scrollTo({left:0});else gT.scrollBy({left:gT.clientWidth});};
+gT.addEventListener('scroll',()=>{const i=Math.round(gT.scrollLeft/gT.clientWidth);gD.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});
+addEventListener('keydown',e=>{if(!pm.classList.contains('open'))return;if(e.key==='Escape')closeProduct();if(e.key==='ArrowRight')pm.querySelector('.garr.r').click();if(e.key==='ArrowLeft')pm.querySelector('.garr.l').click();});
+
+/* ---- відгуки: безкінечна карусель (3 копії, тихий перескок у середню) ---- */
 const rt=document.getElementById('rvTrack');let tc=0;
-REVIEWS.forEach(r=>{const el=document.createElement('figure');
-  el.className='rv'+(r.img?'':' txt c'+(tc++%4));
-  el.innerHTML=`${r.img?`<img src="${r.img}" alt="Фото від покупця" loading="lazy">`:''}<blockquote>${r.t}</blockquote><figcaption class="who">— покупець, з Instagram</figcaption>`;
-  rt.appendChild(el);});
+const rvHtml=REVIEWS.map(r=>`<figure class="rv${r.img?'':' txt c'+(tc++%4)}">${r.img?`<img src="${r.img}" alt="Фото від покупця" loading="lazy">`:''}<blockquote>${r.t}</blockquote><figcaption class="who">— покупець, з Instagram</figcaption></figure>`).join('');
+rt.innerHTML=rvHtml+rvHtml+rvHtml;
+const setW=()=>rt.children[REVIEWS.length].offsetLeft-rt.children[0].offsetLeft;
+const jump=x=>{rt.style.scrollBehavior='auto';rt.scrollLeft=x;rt.offsetHeight;rt.style.scrollBehavior='';};
+addEventListener('load',()=>jump(setW()));jump(setW());
+let rvT;rt.addEventListener('scroll',()=>{clearTimeout(rvT);rvT=setTimeout(()=>{const w=setW();
+  if(rt.scrollLeft<w*0.5)jump(rt.scrollLeft+w);else if(rt.scrollLeft>w*1.5)jump(rt.scrollLeft-w);},120);},{passive:true});
 const step=()=>rt.firstElementChild.getBoundingClientRect().width+20;
-const rvGo=d=>{const end=rt.scrollLeft+rt.clientWidth>=rt.scrollWidth-5;
-  if(d>0&&end)rt.scrollTo({left:0});else if(d<0&&rt.scrollLeft<5)rt.scrollTo({left:rt.scrollWidth});else rt.scrollBy({left:d*step()});};
+const rvGo=d=>rt.scrollBy({left:d*step()});
 document.getElementById('rvPrev').onclick=()=>rvGo(-1);document.getElementById('rvNext').onclick=()=>rvGo(1);
 let rvHold=false;['pointerenter','touchstart','focusin'].forEach(e=>rt.addEventListener(e,()=>rvHold=true,{passive:true}));
-rt.addEventListener('pointerleave',()=>rvHold=false);
+rt.addEventListener('pointerleave',()=>rvHold=false);rt.addEventListener('touchend',()=>setTimeout(()=>rvHold=false,6000),{passive:true});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{if(!rvHold&&!document.hidden&&rt.getBoundingClientRect().top<innerHeight)rvGo(1);},4500);
 
 /* ---- замовлення ---- */
