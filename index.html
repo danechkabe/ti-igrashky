@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ti.igrashky — в'язані іграшки з характером від Тані</title>
+<meta name="description" content="Авторські в'язані коти Ті, черепахи, овечки й лисички ручної роботи від Тані з Києва. Готові іграшки з доставкою, майстер-класи та курс в'язання гачком.">
+<meta property="og:title" content="ti.igrashky — іграшки з характером">
+<meta property="og:description" content="Авторські в'язані іграшки ручної роботи. Забери готову або зв'яжи таку саму за майстер-класом.">
+<meta property="og:image" content="img/hero-p14.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='20' cy='32' rx='13' ry='17' fill='%23fff' stroke='%231D1916' stroke-width='5'/%3E%3Cellipse cx='44' cy='32' rx='13' ry='17' fill='%23fff' stroke='%231D1916' stroke-width='5'/%3E%3Ccircle cx='22' cy='26' r='5' fill='%231D1916'/%3E%3Ccircle cx='46' cy='26' r='5' fill='%231D1916'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E6; --cream2:#F5E8D3; --ink:#1D1916; --orange:#FF6A1F; --orange-d:#C94A0C;
+  --violet:#7A5CFF; --pink:#FF5C9A; --mint:#2FC1AE; --muted:#6E655C; --line:#E6D6BE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1328px;margin:0 auto;padding:0 56px}
+section{scroll-margin-top:80px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,243,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:900;font-size:22px;letter-spacing:-.5px}
+.mini-eyes{display:flex;gap:3px}
+.mini-eyes i{width:13px;height:17px;background:#fff;border:2.5px solid var(--ink);border-radius:50% 50% 45% 45%;position:relative;animation:blink 5s infinite}
+.mini-eyes i::after{content:"";position:absolute;width:5px;height:5px;background:var(--ink);border-radius:50%;left:3px;top:2px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+nav.main{display:flex;gap:30px;font-weight:600;font-size:15px}
+nav.main a{opacity:.8}nav.main a:hover{opacity:1;color:var(--orange)}
+.tg-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.tg-pill svg{width:16px;height:16px;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 28px;border-radius:999px;font-weight:700;font-size:17px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:active{transform:translateY(3px)}
+.btn.primary{background:var(--orange);color:#fff;box-shadow:0 7px 0 var(--orange-d)}
+.btn.ghost{border:2.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.small{padding:12px 18px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 610px;gap:20px;padding-top:30px;min-height:720px;position:relative}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+h1{font-family:Unbounded;font-weight:900;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-3px;margin-top:34px}
+h1 .o{color:var(--orange)} h1 .nw{white-space:nowrap}
+.script{font-family:Caveat;font-weight:700;font-size:46px;color:var(--orange);transform:rotate(-3deg);display:inline-block;margin:6px 0 0 8px}
+.lead{font-size:19px;line-height:1.55;max-width:520px;margin-top:22px;color:#3A332D}
+.cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.trust{display:flex;gap:30px;margin-top:40px}
+.trust div{font-size:14px;color:var(--muted);line-height:1.35}
+.trust b{display:block;font-family:Unbounded;font-weight:700;font-size:24px;color:var(--ink)}
+.collage{position:relative;height:690px}
+.card{position:absolute;background:#fff;padding:10px;border-radius:22px;box-shadow:0 24px 50px -18px rgba(60,35,10,.35)}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.card img.bottom{object-position:50% 85%}
+.card .tag{position:absolute;left:18px;bottom:-18px;background:var(--ink);color:#fff;padding:9px 15px;border-radius:14px;font-size:13px;font-weight:600;white-space:nowrap}
+.card .tag b{font-family:Unbounded;font-weight:700;font-size:14px;margin-right:6px}
+.card .price{position:absolute;right:-8px;top:22px;background:var(--pink);color:#fff;font-family:Unbounded;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px;transform:rotate(6deg)}
+.c1{width:330px;height:450px;left:120px;top:50px;transform:rotate(-3deg);z-index:3}
+.c2{width:220px;height:300px;left:400px;top:0;transform:rotate(5deg);z-index:2}
+.c3{width:210px;height:270px;left:0;top:390px;transform:rotate(-7deg);z-index:4}
+.c4{width:220px;height:280px;left:385px;top:350px;transform:rotate(4deg);z-index:4}
+.c2 .tag{background:var(--violet)} .c3 .tag{background:var(--mint)} .c4 .tag{background:var(--orange)}
+.collage .card{animation:sway 6s ease-in-out infinite;transform-origin:50% -40px}
+.c2{animation-delay:-1.5s!important}.c3{animation-delay:-3s!important}.c4{animation-delay:-4.5s!important}
+@keyframes sway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.b1{width:420px;height:420px;background:#FFD8B8;left:110px;top:120px}
+.b2{width:180px;height:180px;background:#E5DEFF;left:440px;top:-20px}
+.sticker{position:absolute;z-index:6;left:0;top:120px;width:132px;height:132px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;text-align:center;font-family:Unbounded;font-weight:700;font-size:13px;line-height:1.25;transform:rotate(-12deg);box-shadow:0 10px 0 #4F36C7}
+.sticker span{font-size:30px;display:block}
+.mobile-strip{display:none}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;padding:20px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);width:104%;margin:10px 0 0 -2%}
+.ticker .row{display:inline-block;font-family:Unbounded;font-weight:700;font-size:22px;animation:run 32s linear infinite}
+.ticker em{font-style:normal;color:var(--orange);margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* section heads */
+.sec{padding:110px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.sec-head h2{font-family:Unbounded;font-weight:900;font-size:52px;line-height:1.02;letter-spacing:-2px}
+.sec-head h2 .o{color:var(--orange)}
+.sec-head p{max-width:420px;color:#3A332D;font-size:17px;line-height:1.55}
+.eyebrow{font-family:Caveat;font-size:32px;color:var(--orange);display:block;margin-bottom:4px;transform:rotate(-2deg);transform-origin:left}
+
+/* catalog */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.prod{background:#fff;border-radius:24px;padding:10px;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(60,35,10,.35);transition:transform .2s}
+.prod:hover{transform:translateY(-4px) rotate(-.6deg)}
+.prod .ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--cream2)}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .badge{position:absolute;left:10px;top:10px;background:var(--pink);color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:10px}
+.prod .body{padding:16px 8px 8px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{font-family:Unbounded;font-weight:700;font-size:18px;line-height:1.2}
+.prod .desc{font-size:14px;color:var(--muted);line-height:1.45}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.size{padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.size.on{border-color:var(--orange);background:var(--orange);color:#fff}
+.prod .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.prod .pr{font-family:Unbounded;font-weight:700;font-size:20px}
+.prod .pr small{font-family:Manrope;font-weight:600;font-size:12px;color:var(--muted);display:block}
+.note-line{margin-top:28px;font-size:15px;color:var(--muted)}
+.note-line b{color:var(--ink)}
+
+/* learn */
+.learn{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:26px}
+.lcard{border-radius:28px;padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-height:430px}
+.lcard h3{font-family:Unbounded;font-weight:900;font-size:28px;line-height:1.08;letter-spacing:-.8px}
+.lcard p{font-size:16px;line-height:1.55}
+.lcard ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.lcard li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed rgba(0,0,0,.15);padding-bottom:7px}
+.lcard li b{white-space:nowrap}
+.lcard .btn{margin-top:auto;align-self:flex-start}
+.l1{background:var(--orange);color:#fff}.l1 li{border-color:rgba(255,255,255,.35)}
+.l1 .btn{background:#fff;color:var(--ink)}
+.l2{background:#E5DEFF}
+.l3{background:var(--ink);color:#fff}.l3 .btn{background:var(--orange);color:#fff}
+.lcard .tagline{font-family:Caveat;font-size:28px;line-height:1}
+.l3 .soon{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:8px;align-self:flex-start}
+
+/* telegram */
+.tgblock{margin-top:110px;background:var(--violet);color:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.tgblock h2{font-family:Unbounded;font-weight:900;font-size:46px;line-height:1.04;letter-spacing:-1.5px}
+.tgblock p{font-size:18px;line-height:1.55;margin-top:16px;opacity:.95;max-width:520px}
+.tgblock .btn{margin-top:26px;background:#fff;color:var(--violet);box-shadow:0 7px 0 #4F36C7}
+.tips{display:flex;flex-direction:column;gap:12px}
+.tip{background:#fff;color:var(--ink);border-radius:18px 18px 18px 6px;padding:14px 18px;font-size:15.5px;line-height:1.4;max-width:420px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.tip:nth-child(2){margin-left:40px}.tip:nth-child(3){margin-left:12px}
+.tip b{display:block;font-size:12px;color:var(--violet);margin-bottom:3px;letter-spacing:.5px;text-transform:uppercase}
+
+/* about */
+.about{display:grid;grid-template-columns:480px 1fr;gap:70px;align-items:center}
+.about .photo{position:relative}
+.about .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px;transform:rotate(-2deg);box-shadow:0 30px 60px -28px rgba(60,35,10,.5)}
+.about .photo .sign{position:absolute;right:-20px;bottom:30px;background:var(--pink);color:#fff;font-family:Caveat;font-size:34px;padding:8px 22px;border-radius:16px;transform:rotate(5deg)}
+.about h2{font-family:Unbounded;font-weight:900;font-size:48px;line-height:1.04;letter-spacing:-1.8px}
+.about p{font-size:18px;line-height:1.65;color:#3A332D;margin-top:18px;max-width:620px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;max-width:620px}
+.fact{background:#fff;border-radius:20px;padding:18px}
+.fact b{display:block;font-family:Unbounded;font-size:26px;color:var(--orange)}
+.fact span{font-size:14px;color:var(--muted)}
+
+/* review */
+.review-row{display:grid;grid-template-columns:360px 1fr;gap:50px;align-items:center;background:#fff;border-radius:36px;padding:40px}
+.review-row img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+.review-row blockquote{font-family:Unbounded;font-weight:500;font-size:28px;line-height:1.35;letter-spacing:-.5px}
+.review-row blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--orange)}
+.review-row .who{margin-top:16px;color:var(--muted);font-size:15px}
+.review-row .btn{margin-top:26px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{background:#fff;border-radius:20px;padding:22px 26px}
+summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Unbounded;color:var(--orange);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;font-size:15.5px;line-height:1.6;color:#3A332D}
+
+/* footer */
+footer{margin-top:120px;background:var(--ink);color:#fff;padding:70px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h3{font-family:Unbounded;font-weight:900;font-size:40px;line-height:1.05;letter-spacing:-1.2px}
+footer h3 .o{color:var(--orange)}
+footer h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+footer .links{display:flex;flex-direction:column;gap:10px;font-size:16px;font-weight:600}
+footer .links a:hover{color:var(--orange)}
+footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;font-size:13px;opacity:.6}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(29,25,22,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{background:var(--cream);border-radius:28px;padding:30px;max-width:440px;width:100%;position:relative}
+.mbox h3{font-family:Unbounded;font-weight:900;font-size:24px;line-height:1.15;padding-right:30px}
+.mbox .what{margin-top:10px;color:var(--muted);font-size:15px}
+.mbox .opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.mbox .opts a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:16px;background:#fff;font-weight:800;font-size:16px}
+.mbox .opts a.pay{background:var(--orange);color:#fff}
+.mbox .opts a span{opacity:.6;font-weight:600;font-size:14px}
+.mbox .close{position:absolute;right:18px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+.mbox .hint{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .learn{grid-template-columns:1fr 1fr}.l1{grid-column:1/3}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .hbar{height:64px} nav.main{display:none} .tg-pill{padding:9px 13px;font-size:13px} .tg-pill .long{display:none} .logo{font-size:20px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:10px;min-height:0}
+  h1{font-size:40px;letter-spacing:-1.5px;margin-top:22px} .script{font-size:32px}
+  .lead{font-size:16px;margin-top:14px}
+  .cta{margin-top:22px;gap:10px} .cta .btn{padding:16px 22px;font-size:16px;width:100%}
+  .trust{gap:16px;margin-top:24px} .trust b{font-size:19px} .trust div{font-size:12px}
+  .collage{display:none}
+  .mobile-strip{display:flex;gap:12px;margin:24px -20px 0;padding:0 20px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .mobile-strip::-webkit-scrollbar{display:none}
+  .mobile-strip .card{position:relative;flex:0 0 160px;height:210px;transform:rotate(-2deg);scroll-snap-align:start}
+  .mobile-strip .card:nth-child(even){transform:rotate(3deg)}
+  .mobile-strip .card .tag{font-size:11px;padding:6px 10px;left:10px;bottom:-14px}.mobile-strip .card .tag b{font-size:11px}
+  .ticker .row{font-size:16px}
+  .sec{padding-top:80px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:26px}
+  .sec-head h2{font-size:34px;letter-spacing:-1.2px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .prod{border-radius:18px;padding:7px}.prod .body{padding:12px 4px 4px;gap:8px}
+  .prod h3{font-size:14.5px}.prod .desc{display:none}.prod .pr{font-size:16px}
+  .prod .foot{flex-direction:column;align-items:stretch}.prod .foot .btn{width:100%}
+  .size{padding:5px 8px;font-size:12px}
+  .learn{grid-template-columns:1fr}.l1{grid-column:auto}.lcard{min-height:0;padding:26px}.lcard h3{font-size:24px}
+  .tgblock{grid-template-columns:1fr;padding:32px 24px;border-radius:28px;margin-top:80px}.tgblock h2{font-size:30px}
+  .tip:nth-child(2){margin-left:20px}
+  .about{grid-template-columns:1fr;gap:40px}.about h2{font-size:32px}.about p{font-size:16px}
+  .facts{gap:8px}.fact{padding:12px}.fact b{font-size:19px}.fact span{font-size:12px}
+  .about .photo .sign{right:10px}
+  .review-row{grid-template-columns:1fr;padding:24px;gap:24px;border-radius:28px}.review-row blockquote{font-size:20px}
+  .faq{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}footer h3{font-size:30px}
+  footer .bottom{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap hbar">
+    <a class="logo" href="#top"><span class="mini-eyes"><i></i><i></i></span>ti.igrashky</a>
+    <nav class="main">
+      <a href="#toys">Іграшки</a><a href="#learn">Майстер-класи</a><a href="#learn">Курс</a><a href="#about">Про Таню</a><a href="#faq">Доставка</a>
+    </nav>
+    <a class="tg-pill" data-link="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18.1-7c.8-.3 1.6.2 1.4 1.3z"/></svg><span>Telegram<span class="long">-канал</span></span></a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker"><b></b>Київ · ручна робота · 12 років</div>
+      <h1>Іграшки<br><span class="nw">з характер<span class="o">ом</span></span></h1>
+      <div class="script">…і характерні іграшки</div>
+      <p class="lead">Авторські в'язані коти, овечки й черепахи від Тані. Забери готового друга з доставкою за 1–2 дні — або зв'яжи такого самого за моїм майстер-класом.</p>
+      <div class="cta">
+        <a class="btn primary" href="#toys">Обрати іграшку →</a>
+        <a class="btn ghost" href="#learn">Навчитись в'язати</a>
+      </div>
+      <div class="trust">
+        <div><b>12 років</b>в'яжу котів Ті</div>
+        <div><b>23 тис.</b>друзів в Instagram</div>
+        <div><b>1–2 дні</b>Новою поштою</div>
+      </div>
+      <div class="mobile-strip">
+        <div class="card"><img src="img/hero-p14.jpg" alt="Котик Ті у светрі"><div class="tag"><b>Кіт Ті</b>у светрі</div></div>
+        <div class="card"><img class="bottom" src="img/hero-p23.jpg" alt="Рожевий котик Ті"><div class="tag" style="background:var(--violet)"><b>Кіт Ті</b>рожевий</div></div>
+        <div class="card"><img src="img/hero-p11.jpg" alt="Брелок овечка"><div class="tag" style="background:var(--mint)"><b>Овечка</b>500 ₴</div></div>
+        <div class="card"><img src="img/hero-p49.jpg" alt="Черепахи"><div class="tag" style="background:var(--orange)"><b>Черепаха</b>1800 ₴</div></div>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="sticker"><div><span>🎁</span>встигни<br>до Нового<br>року</div></div>
+      <div class="card c1"><img src="img/hero-p14.jpg" alt=""><div class="tag"><b>Кіт Ті</b>у светрі з характером</div></div>
+      <div class="card c2"><img class="bottom" src="img/hero-p23.jpg" alt=""><div class="tag"><b>Кіт Ті</b>рожевий</div></div>
+      <div class="card c3"><img src="img/hero-p11.jpg" alt=""><div class="price">500 ₴</div><div class="tag"><b>Овечка</b>символ 2027</div></div>
+      <div class="card c4"><img src="img/hero-p49.jpg" alt=""><div class="price">1800 ₴</div><div class="tag"><b>Черепаха</b>для обіймів</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="row">
+  Коти Ті<em>✦</em>Овечки 2027<em>✦</em>Черепахи-обнімашки<em>✦</em>Лисички<em>✦</em>Майстер-класи PDF<em>✦</em>Курс з Танею<em>✦</em>
+  Коти Ті<em>✦</em>Овечки 2027<em>✦</em>Черепахи-обнімашки<em>✦</em>Лисички<em>✦</em>Майстер-класи PDF<em>✦</em>Курс з Танею<em>✦</em>
+</div></div>
+
+<div class="wrap">
+  <!-- КАТАЛОГ -->
+  <section class="sec" id="toys">
+    <div class="sec-head">
+      <h2><span class="eyebrow">готові іграшки</span>Обери, хто поїде <span class="o">до тебе</span></h2>
+      <p>Кожну іграшку Таня в'яже вручну з м'якої плюшевої пряжі. Їдуть у подарунковому пакуванні — можна одразу під ялинку.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note-line">Хочеш інший колір чи розмір? <b>Напиши Тані</b> — більшість іграшок в'яжеться під замовлення.</p>
+  </section>
+
+  <!-- НАВЧАННЯ -->
+  <section class="sec" id="learn">
+    <div class="sec-head">
+      <h2><span class="eyebrow">зв'яжи сама</span>Навчу в'язати <span class="o">таких самих</span></h2>
+      <p>Детальні майстер-класи з фото й відео, набори з усіма матеріалами і курс для тих, хто ніколи не тримав гачок.</p>
+    </div>
+    <div class="learn">
+      <div class="lcard l1">
+        <span class="tagline">найпопулярніше</span>
+        <h3>Майстер-класи у PDF</h3>
+        <p>Покроковий опис кожного ряду, фото процесу, а в деяких — відеоуроки. Миттєво на пошту після оплати.</p>
+        <ul>
+          <li>Кіт Ті · 25 / 35 / 50 см, з відео <b>від 6 $</b></li>
+          <li>Набір «Кіт Ті» у трьох розмірах <b>14 $</b></li>
+          <li>Бегемотик Беггі · Коник Пончик <b>10 $</b></li>
+          <li>Зайка МіуМіу · Котик Джоуі <b>6 $</b></li>
+          <li>Вовк і Лис · Хрюня · Жабеня <b>від 4 $</b></li>
+        </ul>
+        <a class="btn" data-link="patterns" href="#" target="_blank" rel="noopener">Обрати майстер-клас →</a>
+      </div>
+      <div class="lcard l2">
+        <span class="tagline">все в коробці</span>
+        <h3>Набір для в'язання</h3>
+        <p>Майстер-клас + вся пряжа, наповнювач, очі й фурнітура. Відкрила коробку — і в'яжеш свого Котика Ті ~25 см.</p>
+        <ul><li>Набір «Котик Ті» <b>ціну уточнюйте</b></li></ul>
+        <button class="btn dark" data-order="Набір для в'язання «Котик Ті»">Замовити набір</button>
+      </div>
+      <div class="lcard l3">
+        <span class="soon">набір у групу</span>
+        <h3>Курс «Від новачка до майстра гачка»</h3>
+        <p>Для тих, хто ніколи не в'язав. Від першої петлі до власного кота — з відеоуроками. Залиш заявку, і Таня напише, коли стартує група.</p>
+        <button class="btn" data-order="Курс «Від новачка до майстра гачка»">Хочу на курс</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEGRAM -->
+  <section class="tgblock" id="telegram">
+    <div>
+      <h2>Лайфхаки в'язання — щотижня в Telegram</h2>
+      <p>Як набивати іграшку, щоб не було грудок. Як робити смужки без «сходинки». Що робити, коли опис не сходиться. Плюс перші новини про нові іграшки й набір на курс.</p>
+      <a class="btn" data-link="telegram" href="#" target="_blank" rel="noopener">Підписатися на канал →</a>
+    </div>
+    <div class="tips" aria-hidden="true">
+      <div class="tip"><b>лайфхак</b>Рівні смужки без помітної зміни кольору — показую на відео 🧶</div>
+      <div class="tip"><b>питання</b>Який наповнювач кращий для іграшок і скільки його класти?</div>
+      <div class="tip"><b>новинка</b>Символ 2027 — нові кольори овечок уже в наявності 🐑</div>
+    </div>
+  </section>
+
+  <!-- ПРО ТАНЮ -->
+  <section class="sec" id="about">
+    <div class="about">
+      <div class="photo"><img src="img/p87.jpg" alt="Таня з котами Ті" loading="lazy"><div class="sign">Таня, Мати Котів</div></div>
+      <div>
+        <span class="eyebrow">про мене</span>
+        <h2>Привіт, я Таня. В'яжу котів з характером</h2>
+        <p>Мій шлях почався на ярмарках хендмейду. Котів Ті я придумала понад 12 років тому — разом із родиною — і відтоді кожен з них трохи інший: хтось дивується всьому, хтось дивиться з підозрою, хтось просто хоче обіймів.</p>
+        <p>Я сама в'яжу кожну іграшку і сама пишу майстер-класи — так, щоб за ними виходило навіть у новачка.</p>
+        <div class="facts">
+          <div class="fact"><b>12+</b><span>років в'яжу іграшки</span></div>
+          <div class="fact"><b>2017</b><span>перші живі майстер-класи</span></div>
+          <div class="fact"><b>3 мови</b><span>МК: укр · eng · deu</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВІДГУК -->
+  <section class="sec">
+    <div class="review-row">
+      <img src="img/review1.jpg" alt="Відгук покупчині з фото котика" loading="lazy">
+      <div>
+        <span class="eyebrow">що пишуть після покупки</span>
+        <blockquote>Подарувала котика подрузі. Вона зацілувала та обіймала його. Щаслива та задоволена. Дуже Вам дякую!</blockquote>
+        <div class="who">— відгук з Instagram, без змін</div>
+        <a class="btn ghost small" data-link="instagram" href="#" target="_blank" rel="noopener">Більше відгуків в Instagram →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <h2><span class="eyebrow">доставка й оплата</span>Часті питання</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Як замовити іграшку?</summary><p>Натисни «Замовити» біля іграшки й обери, де зручно написати: Telegram, Instagram чи Viber. Таня відповість, чи є іграшка в наявності, і надішле реквізити.</p></details>
+      <details><summary>Скільки йде доставка?</summary><p>По Україні — Новою поштою, зазвичай 1–2 дні після відправки. Відправляємо також по всьому світу.</p></details>
+      <details><summary>Іграшки в наявності чи під замовлення?</summary><p>Частина є в наявності, решту Таня в'яже під замовлення. Точні терміни підкаже в повідомленні — особливо перед святами краще писати заздалегідь.</p></details>
+      <details><summary>Чи можна інший колір або розмір?</summary><p>Так, більшість іграшок в'яжеться в різних кольорах. Котики Ті бувають 15, 25, 35 і 50 см, а гіганти — 45 і 55 см.</p></details>
+      <details><summary>Як отримати майстер-клас після оплати?</summary><p>PDF приходить на пошту одразу після оплати. Якщо лист не видно — перевір «Спам» і «Промоакції» або напиши Тані.</p></details>
+      <details><summary>Чи підійде іграшка дитині?</summary><p>Іграшки м'які, з плюшевої пряжі, і подобаються і дітям, і дорослим. Для зовсім маленьких дітей уточни в Тані щодо дрібних деталей.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>Іграшки з характер<span class="o">ом</span></h3><p style="margin-top:14px;opacity:.7;max-width:360px;line-height:1.6">Ручна робота з Києва. Готові іграшки, майстер-класи й курс в'язання гачком.</p></div>
+      <div><h4>Написати Тані</h4><div class="links">
+        <a data-link="telegram-dm" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a data-link="instagram-dm" href="#" target="_blank" rel="noopener">Instagram Direct</a>
+        <a data-link="viber" href="#">Viber</a>
+      </div></div>
+      <div><h4>Соцмережі</h4><div class="links">
+        <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram @ti.igrashky</a>
+        <a data-link="telegram" href="#" target="_blank" rel="noopener">Telegram-канал</a>
+        <a data-link="youtube" href="#" target="_blank" rel="noopener">YouTube</a>
+        <a data-link="patterns" href="#" target="_blank" rel="noopener">Магазин майстер-класів</a>
+      </div></div>
+    </div>
+    <div class="bottom"><span>© ti.igrashky · Таня, Київ</span><span>Авторські дизайни котів Ті. Копіювання фото та описів заборонене.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <button class="close" aria-label="Закрити">×</button>
+    <h3>Як зручно замовити?</h3>
+    <div class="what" id="mWhat"></div>
+    <div class="opts" id="mOpts"></div>
+    <p class="hint">Таня відповість, чи є іграшка в наявності, і підкаже терміни та доставку.</p>
+  </div>
+</div>
+
+<script>
+/* ===== НАЛАШТУВАННЯ (міняти тут) ===== */
+const LINKS = {
+  telegram:     'https://t.me/tiigrashky',          // ← замінити на посилання каналу, коли буде створений
+  'telegram-dm':'https://t.me/tiigrashky',
+  instagram:    'https://www.instagram.com/ti.igrashky',
+  'instagram-dm':'https://ig.me/m/ti.igrashky',
+  viber:        'viber://chat?number=%2B380937670043',
+  youtube:      'https://www.youtube.com/@ti.igrashky',
+  patterns:     'https://tiigrashkypattern.wayforpay.shop/'
+};
+/* wfp: посилання на оплату WayForPay для товару (додамо пізніше) */
+const PRODUCTS = [
+  {id:'ti', cat:'cats', name:'Котик Ті', img:'img/p3.jpg', desc:'Авторський кіт з довгими лапками-помпонами. Найпопулярніший.',
+   sizes:[['15 см',600],['25 см',900],['35 см',1350],['50 см',3000]], def:2, badge:'хіт'},
+  {id:'giant', cat:'cats', name:'Котик-гігант', img:'img/p95.jpg', desc:'Великий кіт для обіймів, подушка й декор.',
+   sizes:[['45 см',2500],['55 см',3500]], def:0},
+  {id:'turtle', cat:'animals', name:'Черепаха-обнімашка', img:'img/p43.jpg', desc:'~40 см (голова + панцир). Іграшка, подушка, декор на диван.',
+   sizes:[['~40 см',1800]], def:0},
+  {id:'fox', cat:'animals', name:'Лисичка', img:'img/p79.jpg', desc:'Домашня лисичка ~55 см зростом.',
+   sizes:[['~55 см',2500]], def:0},
+  {id:'pony', cat:'animals', name:'Коник Пончик', img:'img/p51.jpg', desc:'30 × 30 × 15 см. Різні кольори.',
+   sizes:[['30 см',1800]], def:0},
+  {id:'fly', cat:'animals', name:'Муха', img:'img/p21.jpg', desc:'Кумедна муха ~30 см.',
+   sizes:[['~30 см',700]], def:0},
+  {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/p86.jpg', desc:'Брелок — символ 2027 року. Кількість обмежена.',
+   sizes:[['брелок',500]], def:0, badge:'2027'},
+  {id:'keycat', cat:'keys', name:'Котик-брелок', img:'img/p29.jpg', desc:'Маленький Котик Ті на сумку чи ключі.',
+   sizes:[['брелок',650]], def:0}
+];
+const CATS = [['all','Усі'],['cats','Коти Ті'],['animals','Інші звірі'],['keys','Брелоки']];
+/* ===================================== */
+
+document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link]; if(u) a.href=u;});
+
+const grid=document.getElementById('grid'), fl=document.getElementById('filters');
+let curCat='all';
+CATS.forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k==='all'?' on':'');b.textContent=t;
+  b.onclick=()=>{curCat=k;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render();};fl.appendChild(b);});
+const fmt=n=>n.toLocaleString('uk-UA').replace(/ /g,' ')+' ₴';
+function render(){
+  grid.innerHTML='';
+  PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat).forEach(p=>{
+    let sel=p.def||0;
+    const el=document.createElement('article');el.className='prod';
+    el.innerHTML=`<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
+      <div class="body"><h3>${p.name}</h3><div class="desc">${p.desc}</div>
+      ${p.sizes.length>1?`<div class="sizes">${p.sizes.map((s,i)=>`<button class="size${i===sel?' on':''}" data-i="${i}">${s[0]}</button>`).join('')}</div>`:''}
+      <div class="foot"><div class="pr"><small>${p.sizes.length>1?'':p.sizes[0][0]}</small><span class="v">${fmt(p.sizes[sel][1])}</span></div>
+      <button class="btn primary small">Замовити</button></div></div>`;
+    el.querySelectorAll('.size').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;el.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.v').textContent=fmt(p.sizes[sel][1]);});
+    el.querySelector('.foot .btn').onclick=()=>openOrder(`${p.name}${p.sizes.length>1?' · '+p.sizes[sel][0]:''} — ${fmt(p.sizes[sel][1])}`,p.wfp);
+    grid.appendChild(el);
+  });
+}
+render();
+
+const modal=document.getElementById('modal');
+function openOrder(what,wfp){
+  document.getElementById('mWhat').textContent=what;
+  const msg=encodeURIComponent('Привіт! Хочу замовити: '+what);
+  const opts=[];
+  if(wfp) opts.push(`<a class="pay" href="${wfp}" target="_blank" rel="noopener">Оплатити карткою <span>WayForPay</span></a>`);
+  opts.push(`<a href="${LINKS['telegram-dm']}?text=${msg}" target="_blank" rel="noopener">Telegram <span>відкриє чат</span></a>`);
+  opts.push(`<a href="${LINKS['instagram-dm']}" target="_blank" rel="noopener">Instagram Direct <span>@ti.igrashky</span></a>`);
+  opts.push(`<a href="${LINKS.viber}">Viber <span>+380 93 767 00 43</span></a>`);
+  document.getElementById('mOpts').innerHTML=opts.join('');
+  modal.classList.add('open');
+}
+document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>openOrder(b.dataset.order));
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('close'))modal.classList.remove('open');});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+</script>
+</body>
+</html>
