@@ -210,17 +210,17 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 /* hero: сцена з вирізаних іграшок */
 .stage{position:relative;height:690px}
 .stage-in{position:relative;width:610px;height:690px}
-.stage .sticker{left:auto;right:10px;top:560px;width:118px;height:118px;font-size:12px}
+.stage .sticker{left:20px;right:auto;top:0;width:118px;height:118px;font-size:12px}
 .toy{position:absolute;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 22px 20px rgba(60,35,10,.28));animation:bob 5.5s ease-in-out infinite;transform-origin:50% 100%;transition:scale .2s}
 .toy:hover{scale:1.05}
 .toy img{width:100%;height:auto}
 .toy .pt{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%) rotate(-3deg);background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:12px;white-space:nowrap;font-family:Manrope}
 .toy .pt b{font-family:Unbounded;margin-right:6px}
 .t1{width:290px;left:160px;top:30px;z-index:3}
-.t2{width:190px;left:405px;top:90px;z-index:2;animation-delay:-1.4s}.t2 .pt{background:var(--violet)}
-.t3{width:270px;left:0;top:450px;z-index:4;animation-delay:-2.8s}.t3 .pt{background:var(--mint)}
+.t2{width:180px;left:420px;top:60px;z-index:2;animation-delay:-1.4s}.t2 .pt{background:var(--violet)}
+.t3{width:250px;left:0;top:420px;z-index:4;animation-delay:-2.8s}.t3 .pt{background:var(--mint)}
 .t4{width:210px;left:-10px;top:150px;z-index:2;animation-delay:-4s}.t4 .pt{background:var(--pink)}
-.t5{width:150px;left:300px;top:470px;z-index:5;animation-delay:-2s}.t5 .pt{background:var(--orange)}
+.t5{width:230px;left:340px;top:480px;z-index:5;animation-delay:-2s}.t5 .pt{background:var(--orange)}
 .t1 .pt{bottom:auto;top:250px;left:auto;right:-40px;transform:rotate(4deg)}
 @media (max-width:1300px) and (min-width:761px){.stage-in{transform:scale(.82);transform-origin:100% 0;margin-left:auto}.hero{grid-template-columns:minmax(0,1fr) 500px}.stage{height:580px}}
 @keyframes bob{0%,100%{rotate:-2deg;translate:0 0}50%{rotate:2deg;translate:0 -6px}}
@@ -344,10 +344,10 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
       <div class="blob b1"></div><div class="blob b2"></div>
       <div class="sticker"><div><span>🎁</span>встигни<br>до Нового<br>року</div></div>
       <button class="toy t4" data-id="fly"><img src="img/cut/fly.webp" alt="Муха"><span class="pt"><b>Муха</b>700 ₴</span></button>
-      <button class="toy t2" data-id="pony"><img src="img/cut/pony.webp" alt="Коник Пончик"><span class="pt"><b>Пончик</b>1800 ₴</span></button>
+      <button class="toy t2" data-id="fox"><img src="img/cut/fox.webp" alt="Лисичка"><span class="pt"><b>Лисичка</b>2500 ₴</span></button>
       <button class="toy t1" data-id="ti"><img src="img/cut/ti.webp" alt="Котик Ті"><span class="pt"><b>Котик Ті</b>від 600 ₴</span></button>
       <button class="toy t3" data-id="turtle"><img src="img/cut/turtle.webp" alt="Черепаха"><span class="pt"><b>Черепаха</b>1800 ₴</span></button>
-      <button class="toy t5" data-id="chick"><img src="img/cut/chick.webp" alt="Курча"><span class="pt"><b>Курча</b>700 ₴</span></button>
+      <button class="toy t5" data-id="hippo"><img src="img/cut/hippo.webp" alt="Бегемотик Беггі"><span class="pt"><b>Беггі</b>750 ₴</span></button>
     </div></div>
   </section>
 </div>
@@ -529,14 +529,14 @@ const PRODUCTS = [
    desc:'30 × 30 × 15 см. Різні кольори.',
    text:'Коники Пончики 🍩 Плюшеві, м\'якенькі й трохи кумедні.\n\n30 × 30 × 15 см, стоять самі. Є чорний з гривкою-зеброю, червоний, рожевий з ріжком — або зв\'яжу твій колір.\n\nЇдуть у новорічному пакуванні 🎁',
    sizes:[['30 см',1800]]},
-  {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/cut/sheep.webp', g:5, badge:'2027', bg:'#E5DEFF',
-   desc:'Брелок — символ 2027 року. Кількість обмежена.',
-   text:'Символ 2027 року — Кізоньки та Барашки (чи козли/барани/вівці 😂)\n\nБрелок на сумку, ключі чи ялинку. Кожен у подарунковому пакуванні 🎁\n\nКількість обмежена!',
-   sizes:[['брелок',500]]},
   {id:'fox', cat:'animals', name:'Лисичка', img:'img/cut/fox.webp', g:2,
    desc:'Домашня лисичка ~55 см зростом.',
    text:'Домашня Лисичка 😍\n\n~55 см зростом, з пухнастим хвостом і хитрим поглядом. Ось така магія — вийшла неймовірна, як на мене 🦊',
    sizes:[['~55 см',2500]]},
+  {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/cut/sheep.webp', g:5, badge:'2027', bg:'#E5DEFF',
+   desc:'Брелок — символ 2027 року. Кількість обмежена.',
+   text:'Символ 2027 року — Кізоньки та Барашки (чи козли/барани/вівці 😂)\n\nБрелок на сумку, ключі чи ялинку. Кожен у подарунковому пакуванні 🎁\n\nКількість обмежена!',
+   sizes:[['брелок',500]]},
   {id:'fly', cat:'animals', name:'Муха', img:'img/cut/fly.webp', g:5, bg:'#E5DEFF',
    desc:'Яскрава пухнаста муха ~30 см.',
    text:'А у вас вдома вже живе така Муха? 🪰💜💛\n\nЯскрава, пухнаста і зовсім не схожа на тих, від яких хочеться тікати 😄\n\n~30 см. Ця Муха точно знає, як привернути до себе увагу.',
