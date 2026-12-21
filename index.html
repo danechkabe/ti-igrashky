@@ -39,6 +39,11 @@ nav.main a{opacity:.8}nav.main a:hover{opacity:1;color:var(--orange)}
 .tg-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px}
 .tg-pill svg{width:16px;height:16px;flex:none}
 
+.hright{display:flex;align-items:center;gap:12px}
+.lng{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.lng button{border:0;background:transparent;font-family:Unbounded;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer;color:var(--ink);letter-spacing:.5px}
+.lng button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 28px;border-radius:999px;font-weight:700;font-size:17px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
 .btn:active{transform:translateY(3px)}
@@ -255,7 +260,9 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
-  .hbar{height:64px} nav.main{display:none} .tg-pill{padding:9px 13px;font-size:13px} .tg-pill .long{display:none} .logo{font-size:20px}
+  .hbar{height:64px} nav.main{display:none} .tg-pill{padding:9px 13px;font-size:13px} .hright{gap:8px} .lng button{padding:7px 8px;font-size:11px}
+  .trust b{white-space:nowrap}
+  @media (max-width:420px){.tg-pill>span{display:none}.tg-pill{padding:10px}.logo{font-size:18px}} .tg-pill .long{display:none} .logo{font-size:20px}
   .hero{grid-template-columns:minmax(0,1fr);padding-top:10px;min-height:0}
   h1{font-size:40px;letter-spacing:-1.5px;margin-top:22px} .script{font-size:32px}
   .lead{font-size:16px;margin-top:14px}
@@ -298,9 +305,12 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   <div class="wrap hbar">
     <a class="logo" href="#top"><span class="mini-eyes"><i></i><i></i></span>ti.igrashky</a>
     <nav class="main">
-      <a href="#toys">Іграшки</a><a href="#learn">Майстер-класи</a><a href="#kits">Набори й курс</a><a href="#reviews">Відгуки</a><a href="#about">Про Таню</a><a href="#faq">Доставка</a>
+      <a href="#toys" data-t="nav_toys">Іграшки</a><a href="#learn" data-t="nav_learn">Майстер-класи</a><a href="#kits" data-t="nav_kits">Набори й курс</a><a href="#reviews" data-t="nav_reviews">Відгуки</a><a href="#about" data-t="nav_about">Про Таню</a><a href="#faq" data-t="nav_faq">Доставка</a>
     </nav>
-    <a class="tg-pill" data-link="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18.1-7c.8-.3 1.6.2 1.4 1.3z"/></svg><span>Telegram<span class="long">-канал</span></span></a>
+    <div class="hright">
+      <div class="lng" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="tg-pill" data-link="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18.1-7c.8-.3 1.6.2 1.4 1.3z"/></svg><span data-t="tg_pill">Telegram<span class="long">-канал</span></span></a>
+    </div>
   </div>
 </header>
 
@@ -308,34 +318,34 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 <div class="wrap">
   <section class="hero">
     <div>
-      <h1>Іграшки<br><span class="nw">з характер<span class="o">ом</span></span></h1>
-      <div class="script">…і характерні іграшки</div>
-      <p class="lead">Авторські в'язані коти, овечки й черепахи від Тані. Забери готового друга з доставкою за 1–2 дні — або зв'яжи такого самого за моїм майстер-класом.</p>
+      <h1 data-t="h1">Іграшки<br><span class="nw">з характер<span class="o">ом</span></span></h1>
+      <div class="script" data-t="script">…і характерні іграшки</div>
+      <p class="lead" data-t="lead">Авторські в'язані коти, овечки й черепахи від Тані. Забери готового друга з доставкою за 1–2 дні — або зв'яжи такого самого за моїм майстер-класом.</p>
       <div class="cta">
-        <a class="btn primary" href="#toys">Обрати іграшку →</a>
-        <a class="btn ghost" href="#learn">Навчитись в'язати</a>
+        <a class="btn primary" href="#toys" data-t="cta_toys">Обрати іграшку →</a>
+        <a class="btn ghost" href="#learn" data-t="cta_learn">Навчитись в'язати</a>
       </div>
       <div class="trust">
-        <div><b>12 років</b>в'яжу котів Ті</div>
-        <div><b>23 тис.</b>друзів в Instagram</div>
-        <div><b>1–2 дні</b>Новою поштою</div>
+        <div data-t="trust1"><b>12 років</b>в'яжу котів Ті</div>
+        <div data-t="trust2"><b>23 тис.</b>друзів в Instagram</div>
+        <div data-t="trust3"><b>1–2 дні</b>Новою поштою</div>
       </div>
     </div>
 
-    <!-- сцена з вирізаних іграшок; клік відкриває картку іграшки -->
+    <!-- сцена з вирізаних іграшок; клік відкриває картку іграшки; підписи малює скрипт з PRODUCTS -->
     <div class="stage"><div class="stage-in">
       <div class="blob b1"></div><div class="blob b2"></div>
-      <div class="sticker"><div><span>🎁</span>встигни<br>до Нового<br>року</div></div>
-      <button class="toy t4" data-id="fly"><img src="img/cut/fly.webp" alt="Муха"><span class="pt"><b>Муха</b>700 ₴</span></button>
-      <button class="toy t2" data-id="fox"><img src="img/cut/fox.webp" alt="Лисичка"><span class="pt"><b>Лисичка</b>2500 ₴</span></button>
-      <button class="toy t1" data-id="ti"><img src="img/cut/ti.webp" alt="Котик Ті"><span class="pt"><b>Котик Ті</b>від 600 ₴</span></button>
-      <button class="toy t3" data-id="turtle"><img src="img/cut/turtle.webp" alt="Черепаха"><span class="pt"><b>Черепаха</b>1800 ₴</span></button>
-      <button class="toy t5" data-id="hippo"><img src="img/cut/hippo.webp" alt="Бегемотик Беггі"><span class="pt"><b>Беггі</b>750 ₴</span></button>
+      <div class="sticker"><div data-t="sticker"><span>🎁</span>встигни<br>до Нового<br>року</div></div>
+      <button class="toy t4" data-id="fly"><img src="img/cut/fly.webp" alt=""><span class="pt"></span></button>
+      <button class="toy t2" data-id="fox"><img src="img/cut/fox.webp" alt=""><span class="pt"></span></button>
+      <button class="toy t1" data-id="ti"><img src="img/cut/ti.webp" alt=""><span class="pt"></span></button>
+      <button class="toy t3" data-id="turtle"><img src="img/cut/turtle.webp" alt=""><span class="pt"></span></button>
+      <button class="toy t5" data-id="hippo"><img src="img/cut/hippo.webp" alt=""><span class="pt"></span></button>
     </div></div>
   </section>
 </div>
 
-<div class="ticker" aria-hidden="true"><div class="row">
+<div class="ticker" aria-hidden="true"><div class="row" data-t="ticker">
   Коти Ті<em>✦</em>Овечки 2027<em>✦</em>Черепахи-обнімашки<em>✦</em>Лисички<em>✦</em>Майстер-класи PDF<em>✦</em>Курс з Танею<em>✦</em>
   Коти Ті<em>✦</em>Овечки 2027<em>✦</em>Черепахи-обнімашки<em>✦</em>Лисички<em>✦</em>Майстер-класи PDF<em>✦</em>Курс з Танею<em>✦</em>
 </div></div>
@@ -344,41 +354,41 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   <!-- КАТАЛОГ -->
   <section class="sec" id="toys">
     <div class="sec-head">
-      <h2><span class="eyebrow">готові іграшки</span>Обери, хто поїде <span class="o">до тебе</span></h2>
-      <p>Кожну іграшку Таня в'яже вручну з м'якої плюшевої пряжі. Їдуть у подарунковому пакуванні — можна одразу під ялинку.</p>
+      <h2 data-t="toys_h"><span class="eyebrow">готові іграшки</span>Обери, хто поїде <span class="o">до тебе</span></h2>
+      <p data-t="toys_p">Кожну іграшку Таня в'яже вручну з м'якої плюшевої пряжі. Їдуть у подарунковому пакуванні — можна одразу під ялинку.</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
     <div class="more-row" id="toysMore"><button class="btn ghost">Показати ще</button></div>
-    <p class="note-line">Хочеш інший колір чи розмір? <b>Напиши Тані</b> — більшість іграшок в'яжеться під замовлення.</p>
+    <p class="note-line" data-t="toys_note">Хочеш інший колір чи розмір? <b>Напиши Тані</b> — більшість іграшок в'яжеться під замовлення.</p>
   </section>
 
   <!-- НАВЧАННЯ -->
   <section class="sec" id="learn">
     <div class="sec-head">
-      <h2><span class="eyebrow">зв'яжи сама</span>Майстер-класи <span class="o">від Тані</span></h2>
-      <p>Детальний опис кожного ряду, фото процесу, у багатьох — відео. Обери МК тут, напиши Тані, і PDF прийде на твою пошту.</p>
+      <h2 data-t="learn_h"><span class="eyebrow">зв'яжи сама</span>Майстер-класи <span class="o">від Тані</span></h2>
+      <p data-t="learn_p">Детальний опис кожного ряду, фото процесу, у багатьох — відео. Обери МК тут, напиши Тані, і PDF прийде на твою пошту.</p>
     </div>
     <div class="grid" id="mkgrid"></div>
     <div class="more-row" id="mkMore"><button class="btn ghost">Показати ще</button></div>
-    <p class="pay-note">МК — це опис в'язання конкретної іграшки, без уроків для новачків. <b>Ніколи не в'язала?</b> Обери відео-МК або курс нижче. Потрібна версія англійською чи німецькою? Напиши Тані.</p>
+    <p class="pay-note" data-t="learn_note">МК — це опис в'язання конкретної іграшки, без уроків для новачків. <b>Ніколи не в'язала?</b> Обери відео-МК або курс нижче. Потрібна версія англійською чи німецькою? Напиши Тані.</p>
 
     <div class="learn2" id="kits">
       <div class="lcard l2">
-        <span class="tagline">все в коробці</span>
-        <h3>Набір для в'язання Котика Ті</h3>
-        <p>Майстер-клас + вся пряжа, наповнювач, очі на безпечному кріпленні й інструменти від гачка до ножиць. Колір пряжі можна обрати.</p>
+        <span class="tagline" data-t="kit_tag">все в коробці</span>
+        <h3 data-t="kit_h">Набір для в'язання Котика Ті</h3>
+        <p data-t="kit_p">Майстер-клас + вся пряжа, наповнювач, очі на безпечному кріпленні й інструменти від гачка до ножиць. Колір пряжі можна обрати.</p>
         <ul>
-          <li>Набір + МК у PDF <b>1000 ₴</b></li>
-          <li>Набір + відео-МК з уроками <b>2000 ₴</b></li>
+          <li data-t="kit_li1">Набір + МК у PDF <b>1000 ₴</b></li>
+          <li data-t="kit_li2">Набір + відео-МК з уроками <b>2000 ₴</b></li>
         </ul>
-        <button class="btn dark" data-order="Набір для в'язання «Котик Ті»">Замовити набір</button>
+        <button class="btn dark" data-order="kit_order" data-t="kit_btn">Замовити набір</button>
       </div>
       <div class="lcard l3">
-        <span class="soon">набір у групу</span>
-        <h3>Курс «Від новачка до майстра гачка»</h3>
-        <p>Для тих, хто ніколи не в'язав. Від першої петлі до власного кота — з відеоуроками. Залиш заявку, і Таня напише, коли стартує група.</p>
-        <button class="btn" data-order="Курс «Від новачка до майстра гачка»">Хочу на курс</button>
+        <span class="soon" data-t="course_tag">набір у групу</span>
+        <h3 data-t="course_h">Курс «Від новачка до майстра гачка»</h3>
+        <p data-t="course_p">Для тих, хто ніколи не в'язав. Від першої петлі до власного кота — з відеоуроками. Залиш заявку, і Таня напише, коли стартує група.</p>
+        <button class="btn" data-order="course_order" data-t="course_btn">Хочу на курс</button>
       </div>
     </div>
   </section>
@@ -386,30 +396,30 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   <!-- TELEGRAM -->
   <section class="tgblock" id="telegram">
     <div>
-      <h2>Лайфхаки в'язання — щотижня в Telegram</h2>
-      <p>Як набивати іграшку, щоб не було грудок. Як робити смужки без «сходинки». Що робити, коли опис не сходиться. Плюс перші новини про нові іграшки й набір на курс.</p>
-      <a class="btn" data-link="telegram" href="#" target="_blank" rel="noopener">Підписатися на канал →</a>
+      <h2 data-t="tg_h">Лайфхаки в'язання — щотижня в Telegram</h2>
+      <p data-t="tg_p">Як набивати іграшку, щоб не було грудок. Як робити смужки без «сходинки». Що робити, коли опис не сходиться. Плюс перші новини про нові іграшки й набір на курс.</p>
+      <a class="btn" data-link="telegram" href="#" target="_blank" rel="noopener" data-t="tg_btn">Підписатися на канал →</a>
     </div>
     <div class="tips" aria-hidden="true">
-      <div class="tip"><b>лайфхак</b>Рівні смужки без помітної зміни кольору — показую на відео 🧶</div>
-      <div class="tip"><b>питання</b>Який наповнювач кращий для іграшок і скільки його класти?</div>
-      <div class="tip"><b>новинка</b>Символ 2027 — нові кольори овечок уже в наявності 🐑</div>
+      <div class="tip" data-t="tip1"><b>лайфхак</b>Рівні смужки без помітної зміни кольору — показую на відео 🧶</div>
+      <div class="tip" data-t="tip2"><b>питання</b>Який наповнювач кращий для іграшок і скільки його класти?</div>
+      <div class="tip" data-t="tip3"><b>новинка</b>Символ 2027 — нові кольори овечок уже в наявності 🐑</div>
     </div>
   </section>
 
   <!-- ПРО ТАНЮ -->
   <section class="sec" id="about">
     <div class="about">
-      <div class="photo"><img src="img/tata.jpg" alt="Таня з двома Котиками Ті" loading="lazy"><div class="sign">Таня, Мати Котів</div></div>
+      <div class="photo"><img src="img/tata.jpg" alt="Таня з двома Котиками Ті" data-ta="alt:about_alt" loading="lazy"><div class="sign" data-t="about_sign">Таня, Мати Котів</div></div>
       <div>
-        <span class="eyebrow">про мене</span>
-        <h2>Привіт, я Таня. В'яжу котів з характером</h2>
-        <p>Мій шлях почався на ярмарках хендмейду. Котів Ті я придумала понад 12 років тому — разом із родиною — і відтоді кожен з них трохи інший: хтось дивується всьому, хтось дивиться з підозрою, хтось просто хоче обіймів.</p>
-        <p>Я сама в'яжу кожну іграшку і сама пишу майстер-класи — так, щоб за ними виходило навіть у новачка.</p>
+        <span class="eyebrow" data-t="about_eb">про мене</span>
+        <h2 data-t="about_h">Привіт, я Таня. В'яжу котів з характером</h2>
+        <p data-t="about_p1">Мій шлях почався на ярмарках хендмейду. Котів Ті я придумала понад 12 років тому — разом із родиною — і відтоді кожен з них трохи інший: хтось дивується всьому, хтось дивиться з підозрою, хтось просто хоче обіймів.</p>
+        <p data-t="about_p2">Я сама в'яжу кожну іграшку і сама пишу майстер-класи — так, щоб за ними виходило навіть у новачка.</p>
         <div class="facts">
-          <div class="fact"><b>12+</b><span>років в'яжу іграшки</span></div>
-          <div class="fact"><b>2017</b><span>перші живі майстер-класи</span></div>
-          <div class="fact"><b>3 мови</b><span>МК: укр · eng · deu</span></div>
+          <div class="fact" data-t="fact1"><b>12+</b><span>років в'яжу іграшки</span></div>
+          <div class="fact" data-t="fact2"><b>2017</b><span>перші живі майстер-класи</span></div>
+          <div class="fact" data-t="fact3"><b>3 мови</b><span>МК: укр · eng · deu</span></div>
         </div>
       </div>
     </div>
@@ -418,28 +428,28 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
   <!-- ВІДГУКИ -->
   <section class="sec" id="reviews">
     <div class="sec-head">
-      <h2><span class="eyebrow">що пишуть після покупки</span>Відгуки <span class="o">власників</span></h2>
-      <div class="rv-nav"><button class="arr" id="rvPrev" aria-label="Назад">←</button><button class="arr" id="rvNext" aria-label="Далі">→</button></div>
+      <h2 data-t="rv_h"><span class="eyebrow">що пишуть після покупки</span>Відгуки <span class="o">власників</span></h2>
+      <div class="rv-nav"><button class="arr" id="rvPrev" aria-label="Назад" data-ta="aria-label:rv_prev">←</button><button class="arr" id="rvNext" aria-label="Далі" data-ta="aria-label:rv_next">→</button></div>
     </div>
     <div class="rv-track" id="rvTrack"></div>
     <div class="rv-foot">
-      <p>Це справжні повідомлення покупців з Instagram, тексти без змін.</p>
-      <a class="btn ghost small" data-link="instagram" href="#" target="_blank" rel="noopener">Ще відгуки в сторіз «Відгуки» →</a>
+      <p data-t="rv_note">Це справжні повідомлення покупців з Instagram, тексти без змін.</p>
+      <a class="btn ghost small" data-link="instagram" href="#" target="_blank" rel="noopener" data-t="rv_more">Ще відгуки в сторіз «Відгуки» →</a>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="sec" id="faq">
     <div class="sec-head">
-      <h2><span class="eyebrow">доставка й оплата</span>Часті питання</h2>
+      <h2 data-t="faq_h"><span class="eyebrow">доставка й оплата</span>Часті питання</h2>
     </div>
     <div class="faq">
-      <details open><summary>Як замовити іграшку?</summary><p>Натисни «Замовити» біля іграшки й обери, де зручно написати: Telegram, Instagram чи Viber. Таня відповість, чи є іграшка в наявності, і надішле реквізити.</p></details>
-      <details><summary>Скільки йде доставка?</summary><p>По Україні — Новою поштою, зазвичай 1–2 дні після відправки. Відправляємо також по всьому світу.</p></details>
-      <details><summary>Іграшки в наявності чи під замовлення?</summary><p>Частина є в наявності, решту Таня в'яже під замовлення. Точні терміни підкаже в повідомленні — особливо перед святами краще писати заздалегідь.</p></details>
-      <details><summary>Чи можна інший колір або розмір?</summary><p>Так, більшість іграшок в'яжеться в різних кольорах. Котики Ті бувають 15, 25, 35 і 50 см, а гіганти — 45 і 55 см.</p></details>
-      <details><summary>Як отримати майстер-клас після оплати?</summary><p>PDF приходить на пошту одразу після оплати. Якщо лист не видно — перевір «Спам» і «Промоакції» або напиши Тані.</p></details>
-      <details><summary>Чи підійде іграшка дитині?</summary><p>Іграшки м'які, з плюшевої пряжі, і подобаються і дітям, і дорослим. Для зовсім маленьких дітей уточни в Тані щодо дрібних деталей.</p></details>
+      <details open data-t="faq1"><summary>Як замовити іграшку?</summary><p>Натисни «Замовити» біля іграшки й обери, де зручно написати: Telegram, Instagram чи Viber. Таня відповість, чи є іграшка в наявності, і надішле реквізити.</p></details>
+      <details data-t="faq2"><summary>Скільки йде доставка?</summary><p>По Україні — Новою поштою, зазвичай 1–2 дні після відправки. Відправляємо також по всьому світу.</p></details>
+      <details data-t="faq3"><summary>Іграшки в наявності чи під замовлення?</summary><p>Частина є в наявності, решту Таня в'яже під замовлення. Точні терміни підкаже в повідомленні — особливо перед святами краще писати заздалегідь.</p></details>
+      <details data-t="faq4"><summary>Чи можна інший колір або розмір?</summary><p>Так, більшість іграшок в'яжеться в різних кольорах. Котики Ті бувають 15, 25, 35 і 50 см, а гіганти — 45 і 55 см.</p></details>
+      <details data-t="faq5"><summary>Як отримати майстер-клас після оплати?</summary><p>PDF приходить на пошту одразу після оплати. Якщо лист не видно — перевір «Спам» і «Промоакції» або напиши Тані.</p></details>
+      <details data-t="faq6"><summary>Чи підійде іграшка дитині?</summary><p>Іграшки м'які, з плюшевої пряжі, і подобаються і дітям, і дорослим. Для зовсім маленьких дітей уточни в Тані щодо дрібних деталей.</p></details>
     </div>
   </section>
 </div>
@@ -448,28 +458,28 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><h3>Іграшки з характер<span class="o">ом</span></h3><p style="margin-top:14px;opacity:.7;max-width:360px;line-height:1.6">Ручна робота з Києва. Готові іграшки, майстер-класи й курс в'язання гачком.</p></div>
-      <div><h4>Написати Тані</h4><div class="links">
+      <div><h3 data-t="f_h">Іграшки з характер<span class="o">ом</span></h3><p style="margin-top:14px;opacity:.7;max-width:360px;line-height:1.6" data-t="f_p">Ручна робота з Києва. Готові іграшки, майстер-класи й курс в'язання гачком.</p></div>
+      <div><h4 data-t="f_write">Написати Тані</h4><div class="links">
         <a data-link="telegram-dm" href="#" target="_blank" rel="noopener">Telegram</a>
         <a data-link="instagram-dm" href="#" target="_blank" rel="noopener">Instagram Direct</a>
         <a data-link="viber" href="#">Viber</a>
       </div></div>
-      <div><h4>Соцмережі</h4><div class="links">
+      <div><h4 data-t="f_social">Соцмережі</h4><div class="links">
         <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram @ti.igrashky</a>
-        <a data-link="telegram" href="#" target="_blank" rel="noopener">Telegram-канал</a>
+        <a data-link="telegram" href="#" target="_blank" rel="noopener" data-t="f_tg">Telegram-канал</a>
         <a data-link="youtube" href="#" target="_blank" rel="noopener">YouTube</a>
-        <a href="#learn">Майстер-класи</a>
-        <a data-link="patterns" href="#" target="_blank" rel="noopener">Patterns in English</a>
+        <a href="#learn" data-t="nav_learn">Майстер-класи</a>
+        <a data-link="patterns" href="#" target="_blank" rel="noopener" data-t="f_patterns">Patterns in English</a>
       </div></div>
     </div>
-    <div class="bottom"><span>© ti.igrashky · Таня, Київ</span><span>Авторські дизайни котів Ті. Копіювання фото та описів заборонене.</span></div>
+    <div class="bottom"><span data-t="f_copy">© ti.igrashky · Таня, Київ</span><span data-t="f_rights">Авторські дизайни котів Ті. Копіювання фото та описів заборонене.</span></div>
   </div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="mbox">
-    <button class="close" aria-label="Закрити">×</button>
-    <h3>Як зручно замовити?</h3>
+    <button class="close" aria-label="Закрити" data-ta="aria-label:close">×</button>
+    <h3 data-t="m_h">Як зручно замовити?</h3>
     <div class="what" id="mWhat"></div>
     <div class="opts" id="mOpts"></div>
     <p class="hint" id="mHint"></p>
@@ -477,10 +487,10 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 </div>
 <div class="modal pmodal" id="pmodal" role="dialog" aria-modal="true">
   <div class="pbox">
-    <button class="close" aria-label="Закрити">×</button>
-    <div class="gal"><div class="gtrack" id="gTrack"></div><button class="garr l" aria-label="Попереднє фото">‹</button><button class="garr r" aria-label="Наступне фото">›</button><div class="gdots" id="gDots"></div></div>
+    <button class="close" aria-label="Закрити" data-ta="aria-label:close">×</button>
+    <div class="gal"><div class="gtrack" id="gTrack"></div><button class="garr l" aria-label="Попереднє фото" data-ta="aria-label:g_prev">‹</button><button class="garr r" aria-label="Наступне фото" data-ta="aria-label:g_next">›</button><div class="gdots" id="gDots"></div></div>
     <div class="pinfo"><span class="meta" id="pMeta"></span><h3 id="pName"></h3><div class="ptext" id="pText"></div><div class="sizes" id="pSizes"></div>
-      <div class="pfoot"><div class="pr" id="pPrice"></div><button class="btn primary" id="pOrder">Замовити</button></div></div>
+      <div class="pfoot"><div class="pr" id="pPrice"></div><button class="btn primary" id="pOrder" data-t="order">Замовити</button></div></div>
   </div>
 </div>
 <button class="collapse-bar" id="collapseBar" type="button">Згорнути список<span>↑</span></button>
@@ -498,153 +508,284 @@ const LINKS = {
 };
 /* Іграшки. Перші 4 видно одразу, решта — за «Показати ще».
    img — вирізана іграшка (PNG/WebP), g — скільки фото в галереї img/g/<id>-0.jpg…, text — опис у вікні іграшки.
+   short — коротка назва для підпису на першому екрані.
+   en — англійська версія (name, short, desc, text). Нема en — покаже українською.
    wfp: посилання на оплату WayForPay, тоді з'явиться кнопка «Оплатити карткою». */
 const PRODUCTS = [
   {id:'ti', cat:'cats', name:'Котик Ті', img:'img/cut/ti.webp', g:8, badge:'хіт',
    desc:'Авторський кіт з довгими лапками-помпонами. Найпопулярніший.',
    text:'Мої авторські Котики Ті 😻 Придумали їх разом з мамою понад 12 років тому, і відтоді кожен трохи інший: хтось дивується всьому, хтось дивиться з підозрою 😂\n\nПлюшева пряжа, очі на безпечному кріпленні, довгі лапки-помпони. Можна лежачого або сидячого.\n\n45 і 55 см — це вже Коти-Гіганти: для обіймів, котячої підтримки за компом і як подушка 🧡',
+   en:{name:'Ti the Cat', desc:'My signature cat with long pom-pom paws. The bestseller.',
+   text:'My signature Ti Cats 😻 My mom and I came up with them more than 12 years ago, and every one since has been a little different: one is amazed by everything, another looks at you with suspicion 😂\n\nPlush yarn, safety eyes, long pom-pom paws. Lying or sitting.\n\n45 and 55 cm are the Giant Cats: for hugs, emotional support at your desk, or as a pillow 🧡'},
    sizes:[['15 см',600],['25 см',900],['35 см',1350],['45 см',2500],['50 см',3000],['55 см',3500]], def:2},
-  {id:'turtle', cat:'animals', name:'Черепаха-обнімашка', img:'img/cut/turtle.webp', g:6, bg:'#D5F3EE',
+  {id:'turtle', cat:'animals', name:'Черепаха-обнімашка', short:'Черепаха', img:'img/cut/turtle.webp', g:6, bg:'#D5F3EE',
    desc:'~40 см (голова + панцир). Іграшка, подушка й декор на диван.',
    text:'Черепашки, які дарують затишок 😍\n\nНіколи не думала, що одне замовлення нетипової для мене іграшки переросте у потік замовлень 🐢\n\n~40 см в довжину (голова + панцир). Іграшка, подушка-обнімашка і декор на диван одночасно. Колір панцира й тіла можна обрати.',
+   en:{name:'Cuddle Turtle', short:'Turtle', desc:'~40 cm (head + shell). A toy, a pillow and sofa decor in one.',
+   text:'Turtles that make everything cozier 😍\n\nI never thought one order for a toy so unusual for me would turn into a whole stream of orders 🐢\n\n~40 cm long (head + shell). A toy, a cuddle pillow and sofa decor all at once. You can choose the colors of the shell and body.'},
    sizes:[['~40 см',1800]]},
   {id:'pony', cat:'animals', name:'Коник Пончик', img:'img/cut/pony.webp', g:5, bg:'#FFE0EC',
    desc:'30 × 30 × 15 см. Різні кольори.',
    text:'Коники Пончики 🍩 Плюшеві, м\'якенькі й трохи кумедні.\n\n30 × 30 × 15 см, стоять самі. Є чорний з гривкою-зеброю, червоний, рожевий з ріжком — або зв\'яжу твій колір.\n\nЇдуть у новорічному пакуванні 🎁',
+   en:{name:'Donut the Pony', desc:'30 × 30 × 15 cm. Lots of colors.',
+   text:'Donut Ponies 🍩 Plush, squishy and a little bit silly.\n\n30 × 30 × 15 cm, they stand on their own. There\'s a black one with a zebra mane, a red one, a pink one with a horn — or I\'ll make one in your color.\n\nThey ship in festive gift wrapping 🎁'},
    sizes:[['30 см',1800]]},
   {id:'fox', cat:'animals', name:'Лисичка', img:'img/cut/fox.webp', g:2,
    desc:'Домашня лисичка ~55 см зростом.',
    text:'Домашня Лисичка 😍\n\n~55 см зростом, з пухнастим хвостом і хитрим поглядом. Ось така магія — вийшла неймовірна, як на мене 🦊',
+   en:{name:'Little Fox', short:'Fox', desc:'A cozy house fox, ~55 cm tall.',
+   text:'A little House Fox 😍\n\n~55 cm tall, with a fluffy tail and a sly look. Pure magic — if you ask me, she turned out amazing 🦊'},
    sizes:[['~55 см',2500]]},
   {id:'sheep', cat:'keys', name:'Овечка / Кізочка', img:'img/cut/sheep.webp', g:5, badge:'2027', bg:'#E5DEFF',
    desc:'Брелок — символ 2027 року. Кількість обмежена.',
    text:'Символ 2027 року — Кізоньки та Барашки (чи козли/барани/вівці 😂)\n\nБрелок на сумку, ключі чи ялинку. Кожен у подарунковому пакуванні 🎁\n\nКількість обмежена!',
+   en:{name:'Sheep / Goat', desc:'A keychain — the symbol of 2027. Limited quantity.',
+   text:'The symbol of 2027 — little Goats and Lambs (or billy goats / rams / sheep 😂)\n\nA charm for your bag, keys or Christmas tree. Each one comes gift-wrapped 🎁\n\nLimited quantity!'},
    sizes:[['брелок',500]]},
   {id:'fly', cat:'animals', name:'Муха', img:'img/cut/fly.webp', g:5, bg:'#E5DEFF',
    desc:'Яскрава пухнаста муха ~30 см.',
    text:'А у вас вдома вже живе така Муха? 🪰💜💛\n\nЯскрава, пухнаста і зовсім не схожа на тих, від яких хочеться тікати 😄\n\n~30 см. Ця Муха точно знає, як привернути до себе увагу.',
+   en:{name:'Fly', desc:'A bright, fluffy fly, ~30 cm.',
+   text:'Do you already have a Fly like this living at home? 🪰💜💛\n\nBright, fluffy and nothing like the ones you want to swat 😄\n\n~30 cm. This Fly definitely knows how to get attention.'},
    sizes:[['~30 см',700]]},
   {id:'keycat', cat:'keys', name:'Котик-брелок', img:'img/cut/keycat.webp', g:2, bg:'#FFE0EC',
    desc:'Маленький Котик Ті на сумку чи ключі.',
    text:'Маленькі Котики Ті на брелоку 😻\n\nЯкі Коти — такі і співи 😂 Чіпляй на сумку, рюкзак чи ключі, і настрій завжди з тобою.',
+   en:{name:'Cat Keychain', desc:'A tiny Ti Cat for your bag or keys.',
+   text:'Tiny Ti Cats on a keychain 😻\n\nClip one to your bag, backpack or keys, and a good mood is always with you 😂'},
    sizes:[['брелок',650]]},
   {id:'tree', cat:'keys', name:'Ялинкова прикраса', img:'img/cut/tree.webp', g:3, badge:'новий рік', bg:'#D5F3EE',
    desc:'Вінок з котиком — на ялинку чи двері.',
    text:'Ялинкові прикраси — те, що треба 😂\n\nВінок з котиком, червоний бантик і петелька, щоб повісити на ялинку чи двері. Ідеально до подарунка 🎄',
+   en:{name:'Christmas Ornament', desc:'A wreath with a cat — for the tree or the door.',
+   text:'Christmas ornaments — just what you need 😂\n\nA wreath with a cat, a red bow and a loop to hang it on the tree or the door. The perfect add-on to a gift 🎄'},
    sizes:[['прикраса',600]]},
   {id:'mini', cat:'keys', name:'Міні-брелоки', img:'img/cut/mini.webp', g:6,
    desc:'Зайчики, котики, пінгвіни — поміщаються в долоні.',
    text:'Брелочки 😍 Коли це ви бачили у мене стільки маленьких іграшок? 😂\n\nЗайчики, котики, пінгвіни — поміщаються в долоні. Кожен у подарунковому пакуванні 🎁',
+   en:{name:'Mini Keychains', desc:'Bunnies, cats, penguins — they fit in your palm.',
+   text:'Keychains 😍 When have you ever seen so many tiny toys from me? 😂\n\nBunnies, cats, penguins — they fit in your palm. Each one comes gift-wrapped 🎁'},
    sizes:[['брелок',400]]},
   {id:'miau', cat:'cats', name:'Котик МяуМяу', img:'img/cut/miau.webp', g:6, bg:'#E5DEFF',
    desc:'Кожен в єдиному екземплярі, може повторитись тільки колір.',
    text:'Серія МяуМяу 😍 Це кохання з першого погляду, а ці очі… УНІКАЛЬНІ 👌\n\nКотики всі в єдиному екземплярі, може повторюватись тільки кольорова гама. Тож така іграшка буде тільки у тебе.\n\n~40 см ростом.',
+   en:{name:'MiauMiau Cat', desc:'Every one is one of a kind; only the colors may repeat.',
+   text:'The MiauMiau series 😍 Love at first sight, and those eyes… UNIQUE 👌\n\nEvery cat is one of a kind; only the color palette may repeat. So nobody else will have a toy like yours.\n\n~40 cm tall.'},
    sizes:[['~40 см',1500]]},
   {id:'bunny', cat:'animals', name:'Зайка МіМі', img:'img/cut/bunny.webp', g:5, bg:'#FFE0EC',
    desc:'Довгі вушка, ~28 см. Різні кольори.',
    text:'Зайка МіМі 🐰\n\nПерші іграшки, які я створила, були саме Зайки. З досвідом я вирішила створити свою, оригінальну — і так з\'явилась МіМі ❤️\n\nДовгі вушка, м\'якенький животик, ~28 см. Різні кольори.',
+   en:{name:'MiMi the Bunny', desc:'Long ears, ~28 cm. Lots of colors.',
+   text:'MiMi the Bunny 🐰\n\nThe very first toys I ever made were Bunnies. With experience, I decided to design my own original one — and that\'s how MiMi was born ❤️\n\nLong ears, a soft tummy, ~28 cm. Lots of colors.'},
    sizes:[['~28 см',850]]},
   {id:'duck', cat:'animals', name:'Містер Утя', img:'img/cut/duck.webp', g:4, bg:'#D5F3EE',
    desc:'Дуже м\'яка качечка ~30 см.',
    text:'Новий мешканець Світу Ті — Містер Утя 😍🦆\n\nХапай, поки інші не вхопили 😂 Дуже м\'яка іграшка ~30 см ростом, з чубчиком і помаранчевим дзьобиком.',
+   en:{name:'Mister Duckie', desc:'A super soft duck, ~30 cm.',
+   text:'A new resident of the Ti World — Mister Duckie 😍🦆\n\nGrab him before someone else does 😂 A super soft toy, ~30 cm tall, with a little tuft and an orange beak.'},
    sizes:[['~30 см',550]]},
   {id:'chick', cat:'animals', name:'Курча', img:'img/cut/chick.webp', g:1,
    desc:'~20 см + 5 см лапки.',
    text:'І таке буває 😂 Коли запитують щось цікавеньке, я в\'яжу Курча 🐥\n\n~20 см ростом + 5 см лапки.',
+   en:{name:'Chick', desc:'~20 cm + 5 cm legs.',
+   text:'That happens too 😂 When someone asks for something fun, I make a Chick 🐥\n\n~20 cm tall + 5 cm legs.'},
    sizes:[['~20 см',700]]},
-  {id:'hippo', cat:'animals', name:'Бегемотик Беггі', img:'img/cut/hippo.webp', g:1, bg:'#E5DEFF',
+  {id:'hippo', cat:'animals', name:'Бегемотик Беггі', short:'Беггі', img:'img/cut/hippo.webp', g:1, bg:'#E5DEFF',
    desc:'Пухкенький бегемотик ~25 см.',
    text:'Бегемотик Беггі 😍\n\nПухкенький, ~25 см, з маленькими вушками. Обіймається ідеально.\n\nХочеш зв\'язати сама? Є майстер-клас 😉',
+   en:{name:'Beggie the Hippo', short:'Beggie', desc:'A chubby little hippo, ~25 cm.',
+   text:'Beggie the Hippo 😍\n\nChubby, ~25 cm, with tiny ears. Perfect for hugs.\n\nWant to make one yourself? There\'s a pattern 😉'},
    sizes:[['~25 см',750]]},
   {id:'bee', cat:'cats', name:'КотоБджола', img:'img/cut/bee.webp', g:1, bg:'#FFF1BF',
    desc:'Котик Ті, який вирішив, що він бджілка. ~35 см.',
    text:'КотоБджола 🐝\n\nКоли Котик Ті вирішив, що він бджілка 😂 ~35 см ростом.\n\nЦей вже знайшов свій дім, але схожого зв\'яжу під замовлення.',
+   en:{name:'CatBee', desc:'A Ti Cat who decided he\'s a bee. ~35 cm.',
+   text:'CatBee 🐝\n\nWhen a Ti Cat decided he\'s a bee 😂 ~35 cm tall.\n\nThis one has already found his home, but I\'ll make a similar one to order.'},
    sizes:[['~35 см',1300]]},
   {id:'pumpkin', cat:'cats', name:'КітГарбуз', img:'img/cut/pumpkin.webp', g:1, bg:'#FFE0EC',
    desc:'~35 см + довгі ніжки. Під замовлення.',
    text:'КітГарбуз 🎃 Ідеальний подарунок і прикраса на Halloween знайдено!\n\n~35 см + 15 см ніжки. Був в єдиному екземплярі — схожого зв\'яжу під замовлення.',
+   en:{name:'PumpkinCat', desc:'~35 cm + long legs. Made to order.',
+   text:'PumpkinCat 🎃 The perfect gift and Halloween decoration — found!\n\n~35 cm + 15 cm legs. He was one of a kind — I\'ll make a similar one to order.'},
    sizes:[['~35 см',1300]]}
 ];
-const CATS = [['all','Усі'],['cats','Коти'],['animals','Інші звірі'],['keys','Брелоки й прикраси']];
 
 /* Майстер-класи (PDF на пошту). Ціни в гривнях — з постів Тані; без гривневої ціни — перераховано з $ */
 const MKS = [
   {id:'mk-ti', name:'Кіт Ті', img:'img/cut/mk-627452.webp', lang:'укр · eng · deu', badge:'хіт',
    desc:'Лежачий і сидячий кіт за однією схемою. Детальний опис, фото процесу і 5 відео.',
+   en:{name:'Ti the Cat', desc:'Lying and sitting cat from one pattern. Detailed instructions, process photos and 5 videos.'},
    sizes:[['25 см',150],['35 см',150],['50 см',150],['2 розміри',250],['3 розміри',310]], def:4},
   {id:'mk-ti-video', name:'Кіт Ті · відео-МК', img:'img/cut/mk-tivideo.webp', lang:'укр', badge:'для новачків',
    desc:'Уроки в\'язання з нуля + відео створення кота від першої петлі + PDF-схема. Доступ назавжди.',
+   en:{name:'Ti the Cat · video course', desc:'Crochet lessons from scratch + a video of making the cat from the very first stitch + PDF pattern. Lifetime access.'},
    sizes:[['відео',800]]},
   {id:'mk-pony', name:'Коник Пончик', img:'img/cut/mk-627521.webp', lang:'укр · eng',
-   desc:'19 сторінок, 22 фото і 8 відео процесу.', sizes:[['PDF',300]]},
+   desc:'19 сторінок, 22 фото і 8 відео процесу.', en:{name:'Donut the Pony', desc:'19 pages, 22 photos and 8 process videos.'}, sizes:[['PDF',300]]},
   {id:'mk-beggi', name:'Бегемотик Беггі', img:'img/cut/mk-627522.webp', lang:'укр · eng',
-   desc:'Бегемотик ~25 см. 19 сторінок, 28 фото і 8 відео.', sizes:[['PDF',280]]},
+   desc:'Бегемотик ~25 см. 19 сторінок, 28 фото і 8 відео.', en:{name:'Beggie the Hippo', desc:'A ~25 cm hippo. 19 pages, 28 photos and 8 videos.'}, sizes:[['PDF',280]]},
   {id:'mk-bunny', name:'Зайка МіуМіу', img:'img/cut/mk-627520.webp', lang:'укр · eng',
-   desc:'23 сторінки детального опису і 36 фото процесу.', sizes:[['PDF',200]]},
+   desc:'23 сторінки детального опису і 36 фото процесу.', en:{name:'MiuMiu the Bunny', desc:'23 pages of detailed instructions and 36 process photos.'}, sizes:[['PDF',200]]},
   {id:'mk-miau', name:'Котик МяуМяу', img:'img/cut/mk-miau.webp', lang:'укр',
-   desc:'Котик з великими очима, ~35–40 см.', sizes:[['PDF',250]]},
+   desc:'Котик з великими очима, ~35–40 см.', en:{name:'MiauMiau Cat', desc:'A big-eyed cat, ~35–40 cm.'}, sizes:[['PDF',250]]},
   {id:'mk-joey', name:'Котик Джоуі', img:'img/cut/mk-677850.webp', lang:'eng',
-   desc:'17 сторінок, 27 фото процесу і відео.', sizes:[['PDF',250]]},
+   desc:'17 сторінок, 27 фото процесу і відео.', en:{name:'Joey the Cat', desc:'17 pages, 27 process photos and a video.'}, sizes:[['PDF',250]]},
   {id:'mk-wolf', name:'Вовк і Лис', img:'img/cut/mk-664970.webp', lang:'eng',
-   desc:'Дві іграшки за одним описом. 23 сторінки, 20 фото процесу.', sizes:[['PDF',210]]},
+   desc:'Дві іграшки за одним описом. 23 сторінки, 20 фото процесу.', en:{name:'Wolf & Fox', desc:'Two toys from one pattern. 23 pages, 20 process photos.'}, sizes:[['PDF',210]]},
   {id:'mk-pig', name:'Хрюня', img:'img/cut/mk-627974.webp', lang:'укр · eng',
-   desc:'18 сторінок, 24 фото процесу.', sizes:[['PDF',100]]},
+   desc:'18 сторінок, 24 фото процесу.', en:{name:'Piggy', desc:'18 pages, 24 process photos.'}, sizes:[['PDF',100]]},
   {id:'mk-frog', name:'Жабеня', img:'img/cut/mk-627523.webp', lang:'укр · eng',
-   desc:'15 сторінок, 16 фото процесу.', sizes:[['PDF',100]]}
+   desc:'15 сторінок, 16 фото процесу.', en:{name:'Froggy', desc:'15 pages, 16 process photos.'}, sizes:[['PDF',100]]}
 ];
 
-/* Відгуки — справжні повідомлення з Instagram, тексти без змін. img — необов'язково */
+/* Відгуки — справжні повідомлення з Instagram, тексти без змін. en — переклад. img — необов'язково */
 const REVIEWS = [
-  {t:'Доброго дня. Забрала того красунчика з пошти. Він просто неперевершений!😍 Нам з донечкою котик дуже сподобався (навіть не знаю кому більше 😅) а пакування то взагалі в саме ❤️', img:'img/rv/554_8.jpg'},
-  {t:'Вітаю! Я замовляла вас котика на день народження дочці, і ось нарешті позавчора вона його отримала. Каже мені: «Мамо, він такий кумедний, щойно на нього подивлюся, як виникає посмішка на все лице і поліпшується настрій». Дочка не може натішитися. А дочці, між іншим, 35 років, а бавиться іграшкою мов маленька дитина😂 Дякую вам👍'},
-  {t:'Доброго дня отримала котів. Дуже вам вдячна 🫶❤️ Це просто скарб 🔥', img:'img/rv/472_0.jpg'},
-  {t:'Доброго вечора! Дякуємо вам за таку красу та якість, ми забрали посилку, дітки щасливі… навіть не хочуть надворі гуляти, граються в будинку з іграшками, дякуємо вам! Ми дуже задоволені ❤️', img:'img/rv/472_9.jpg'},
-  {t:'Я вам скажу, як донька любить цього зайчика ☺️❤️ Ми живемо в Харківській області, часто буває так, що доводиться ховатися під час повітряної тривоги. Донька завжди переживає, щоб він був поруч із нею, якщо не встигла взяти, то просить його знайти, навіть якщо є напружена ситуація. Ось таке щире кохання☺️ Дякую Вам ❤️'},
-  {t:'Доброго дня, замовлення отримала. Щиро дякую, у вас золоті руки, котик неймовірно гарний. Ще раз дякую за красу', img:'img/rv/554_6.jpg'},
-  {t:'Подарувала котика подрузі. Вона зацілувала та обіймала його. Щаслива та задоволена. Дуже Вам дякую!', img:'img/review1.jpg'},
-  {t:'Доброго вечора, пані майстриня. Отримали іграшку, дуже сподобалося дружині. Котик має свій дім. Щиро вдячний!', img:'img/rv/554_7.jpg'},
-  {t:'Доброго дня! Отримали Зайчика і були просто у захваті від нього!!! Навіть чоловік був вражений! Краса нереальна! Така мила мордаха! ❤️❤️❤️ Приємно вразило пакування іграшки! Дуже Вам вдячні! Замовлятимемо ще!'},
-  {t:'Витвір мистецтва отримали, неймовірна робота, задоволені, дякую', img:'img/rv/472_3.jpg'},
-  {t:'Доброго вечора, Тетянко❤️ Отримала цих неймовірних котів, вони моя любов! Чекають на зустріч зі своїми господарями. Стільки любові вкладено в кожну деталь!!! Як завжди все на вищому рівні!'},
-  {t:'Замовлення отримала! Дуже задоволена! Дякую за вашу працю, щастя вам, дякую! 🌻', img:'img/rv/472_6.jpg'},
-  {t:'Доброго дня! Зайчиків отримала. Вони такі хороші, що не хочеться випускати їх з рук! Відчувається, що зроблені з душею!! Дякую Вам!💛'},
-  {t:'Добрий вечір. Отримала котика. Гарнюній. Дуже дякую!', img:'img/rv/554_1.jpg'},
-  {t:'Доброго вечора! Подарувала вашу кішку. Подруга була у захваті!! Щиро дякую!'}
+  {t:'Доброго дня. Забрала того красунчика з пошти. Він просто неперевершений!😍 Нам з донечкою котик дуже сподобався (навіть не знаю кому більше 😅) а пакування то взагалі в саме ❤️', img:'img/rv/554_8.jpg',
+   en:'Good afternoon. I picked up that handsome guy at the post office. He\'s simply unmatched!😍 My daughter and I both loved the cat (not even sure who loved him more 😅) and the packaging is just perfect ❤️'},
+  {t:'Вітаю! Я замовляла вас котика на день народження дочці, і ось нарешті позавчора вона його отримала. Каже мені: «Мамо, він такий кумедний, щойно на нього подивлюся, як виникає посмішка на все лице і поліпшується настрій». Дочка не може натішитися. А дочці, між іншим, 35 років, а бавиться іграшкою мов маленька дитина😂 Дякую вам👍',
+   en:'Hello! I ordered a cat from you for my daughter\'s birthday, and she finally got it the day before yesterday. She tells me: “Mom, he\'s so funny, the moment I look at him I get a smile all over my face and my mood lifts.” She can\'t get enough of him. And my daughter, by the way, is 35, yet she plays with the toy like a little kid😂 Thank you👍'},
+  {t:'Доброго дня отримала котів. Дуже вам вдячна 🫶❤️ Це просто скарб 🔥', img:'img/rv/472_0.jpg',
+   en:'Good afternoon, I got the cats. Thank you so much 🫶❤️ They\'re a real treasure 🔥'},
+  {t:'Доброго вечора! Дякуємо вам за таку красу та якість, ми забрали посилку, дітки щасливі… навіть не хочуть надворі гуляти, граються в будинку з іграшками, дякуємо вам! Ми дуже задоволені ❤️', img:'img/rv/472_9.jpg',
+   en:'Good evening! Thank you for such beauty and quality. We picked up the parcel and the kids are happy… they don\'t even want to go play outside, they\'re playing at home with the toys. Thank you! We\'re very pleased ❤️'},
+  {t:'Я вам скажу, як донька любить цього зайчика ☺️❤️ Ми живемо в Харківській області, часто буває так, що доводиться ховатися під час повітряної тривоги. Донька завжди переживає, щоб він був поруч із нею, якщо не встигла взяти, то просить його знайти, навіть якщо є напружена ситуація. Ось таке щире кохання☺️ Дякую Вам ❤️',
+   en:'Let me tell you how much my daughter loves this bunny ☺️❤️ We live in the Kharkiv region, and we often have to take shelter during air raid alerts. My daughter always wants him next to her, and if she didn\'t manage to grab him, she asks us to find him, even when things are tense. That\'s true love☺️ Thank you ❤️'},
+  {t:'Доброго дня, замовлення отримала. Щиро дякую, у вас золоті руки, котик неймовірно гарний. Ще раз дякую за красу', img:'img/rv/554_6.jpg',
+   en:'Good afternoon, I received my order. Thank you so much, you have golden hands, the cat is incredibly beautiful. Thanks again for such beauty'},
+  {t:'Подарувала котика подрузі. Вона зацілувала та обіймала його. Щаслива та задоволена. Дуже Вам дякую!', img:'img/review1.jpg',
+   en:'I gave the cat to a friend. She kissed him all over and kept hugging him. Happy and delighted. Thank you so much!'},
+  {t:'Доброго вечора, пані майстриня. Отримали іграшку, дуже сподобалося дружині. Котик має свій дім. Щиро вдячний!', img:'img/rv/554_7.jpg',
+   en:'Good evening, dear maker. We got the toy, and my wife loved it. The cat has found his home. Sincerely grateful!'},
+  {t:'Доброго дня! Отримали Зайчика і були просто у захваті від нього!!! Навіть чоловік був вражений! Краса нереальна! Така мила мордаха! ❤️❤️❤️ Приємно вразило пакування іграшки! Дуже Вам вдячні! Замовлятимемо ще!',
+   en:'Good afternoon! We got the Bunny and were absolutely thrilled!!! Even my husband was impressed! Unreal beauty! Such a sweet little face! ❤️❤️❤️ The packaging was a lovely surprise too! Thank you so much! We\'ll order again!'},
+  {t:'Витвір мистецтва отримали, неймовірна робота, задоволені, дякую', img:'img/rv/472_3.jpg',
+   en:'Received the work of art, incredible craftsmanship, we\'re happy, thank you'},
+  {t:'Доброго вечора, Тетянко❤️ Отримала цих неймовірних котів, вони моя любов! Чекають на зустріч зі своїми господарями. Стільки любові вкладено в кожну деталь!!! Як завжди все на вищому рівні!',
+   en:'Good evening, Tetiana❤️ I got these amazing cats, I\'m in love with them! They\'re waiting to meet their new owners. So much love in every detail!!! Top quality, as always!'},
+  {t:'Замовлення отримала! Дуже задоволена! Дякую за вашу працю, щастя вам, дякую! 🌻', img:'img/rv/472_6.jpg',
+   en:'Got my order! Very happy! Thank you for your work, wishing you happiness, thank you! 🌻'},
+  {t:'Доброго дня! Зайчиків отримала. Вони такі хороші, що не хочеться випускати їх з рук! Відчувається, що зроблені з душею!! Дякую Вам!💛',
+   en:'Good afternoon! I got the bunnies. They\'re so lovely I don\'t want to put them down! You can feel they were made with heart!! Thank you!💛'},
+  {t:'Добрий вечір. Отримала котика. Гарнюній. Дуже дякую!', img:'img/rv/554_1.jpg',
+   en:'Good evening. Got the cat. So pretty. Thank you so much!'},
+  {t:'Доброго вечора! Подарувала вашу кішку. Подруга була у захваті!! Щиро дякую!',
+   en:'Good evening! I gave your cat as a gift. My friend was over the moon!! Sincere thanks!'}
 ];
 const PER_PAGE = 4;   // скільки карток видно до «Показати ще»
 /* ===================================== */
 
-document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link]; if(u) a.href=u;});
-const fmt=n=>n.toLocaleString('uk-UA').replace(/\s/g,' ')+' ₴';
+/* ===== ПЕРЕКЛАД. Українське береться прямо з розмітки (data-t), тут лише англійське ===== */
+const EN = {
+  nav_toys:'Toys', nav_learn:'Patterns', nav_kits:'Kits & course', nav_reviews:'Reviews', nav_about:'About Tanya', nav_faq:'Shipping',
+  tg_pill:'Telegram<span class="long"> channel</span>',
+  h1:'Toys<br>with <span class="nw">charact<span class="o">er</span></span>',
+  script:'…and a little attitude',
+  lead:'Original crocheted cats, sheep and turtles by Tanya. Get a ready-made friend shipped to you — or crochet one just like it with my pattern.',
+  cta_toys:'Choose a toy →', cta_learn:'Learn to crochet',
+  trust1:'<b>12 years</b>making Ti Cats', trust2:'<b>23K</b>friends on Instagram', trust3:'<b>Worldwide</b>shipping',
+  sticker:'<span>🎁</span>order<br>before<br>New Year',
+  ticker:('Ti Cats<em>✦</em>Sheep 2027<em>✦</em>Cuddle turtles<em>✦</em>Foxes<em>✦</em>PDF patterns<em>✦</em>Course with Tanya<em>✦</em>').repeat(2),
+  toys_h:'<span class="eyebrow">ready-made toys</span>Pick who\'s coming <span class="o">home with you</span>',
+  toys_p:'Tanya crochets every toy by hand from soft plush yarn. They ship gift-wrapped — ready to go under the tree.',
+  toys_note:'Want a different color or size? <b>Message Tanya</b> — most toys are made to order.',
+  learn_h:'<span class="eyebrow">make it yourself</span>Patterns <span class="o">by Tanya</span>',
+  learn_p:'Every row explained, process photos, and videos in many of them. Pick a pattern here, message Tanya, and the PDF lands in your inbox.',
+  learn_note:'A pattern explains how to make one specific toy; it doesn\'t teach the basics. <b>Never crocheted before?</b> Choose the video course or the course below. Patterns marked <b>eng</b> are in English, <b>deu</b> in German.',
+  kit_tag:'all in one box', kit_h:'Ti the Cat crochet kit',
+  kit_p:'The pattern plus all the yarn, stuffing, safety eyes and tools, from hook to scissors. You choose the yarn color.',
+  kit_li1:'Kit + PDF pattern <b>₴1,000</b>', kit_li2:'Kit + video course with lessons <b>₴2,000</b>', kit_btn:'Order the kit',
+  course_tag:'now enrolling', course_h:'Course “From beginner to crochet master”',
+  course_p:'For people who have never crocheted. From your first stitch to your own cat, with video lessons. Sign up and Tanya will message you when the group starts.',
+  course_btn:'Join the course',
+  tg_h:'Crochet tips every week on Telegram',
+  tg_p:'How to stuff a toy without lumps. How to make stripes without the “step”. What to do when the pattern doesn\'t add up. Plus first news about new toys and course enrollment. The channel is in Ukrainian.',
+  tg_btn:'Join the channel →',
+  tip1:'<b>tip</b>Neat stripes with no visible color jog — I show it on video 🧶',
+  tip2:'<b>question</b>Which stuffing is best for toys, and how much should I use?',
+  tip3:'<b>new</b>Symbol of 2027 — new sheep colors now in stock 🐑',
+  about_alt:'Tanya with two Ti Cats', about_sign:'Tanya, Mother of Cats', about_eb:'about me',
+  about_h:'Hi, I\'m Tanya. I crochet cats with character',
+  about_p1:'It all started at handmade fairs. I came up with the Ti Cats more than 12 years ago, together with my family, and since then each one has been a little different: one is amazed by everything, one looks at you with suspicion, and one just wants a hug.',
+  about_p2:'I make every toy myself and write every pattern myself, so that even a beginner can follow along.',
+  fact1:'<b>12+</b><span>years making toys</span>', fact2:'<b>2017</b><span>first live workshops</span>', fact3:'<b>3</b><span>pattern languages: ukr · eng · deu</span>',
+  rv_h:'<span class="eyebrow">what people say after buying</span>Reviews <span class="o">from owners</span>',
+  rv_prev:'Previous', rv_next:'Next',
+  rv_note:'Real messages from buyers on Instagram, translated from Ukrainian.',
+  rv_more:'More reviews on Instagram →',
+  faq_h:'<span class="eyebrow">shipping & payment</span>FAQ',
+  faq1:'<summary>How do I order a toy?</summary><p>Tap “Order” next to a toy and choose where to message: Telegram, Instagram or Viber. Tanya will confirm whether it\'s in stock and send you the payment details.</p>',
+  faq2:'<summary>How long does shipping take?</summary><p>Within Ukraine, Nova Poshta takes 1–2 days after dispatch. We also ship worldwide: Tanya will work out the delivery cost to your country. Prices are in Ukrainian hryvnia (₴).</p>',
+  faq3:'<summary>Are the toys in stock or made to order?</summary><p>Some are in stock, the rest Tanya makes to order. She\'ll tell you the exact timing in the chat. Before the holidays, it\'s best to write early.</p>',
+  faq4:'<summary>Can I get a different color or size?</summary><p>Yes, most toys come in different colors. Ti Cats come in 15, 25, 35 and 50 cm, and the giants in 45 and 55 cm.</p>',
+  faq5:'<summary>How do I get the pattern after paying?</summary><p>The PDF arrives by email right after payment. If you can\'t find it, check Spam and Promotions or message Tanya.</p>',
+  faq6:'<summary>Is it suitable for a child?</summary><p>The toys are soft, made of plush yarn, and loved by kids and grown-ups alike. For very young children, ask Tanya about small parts.</p>',
+  f_h:'Toys with charact<span class="o">er</span>', f_p:'Handmade in Kyiv. Ready-made toys, crochet patterns and a crochet course.',
+  f_write:'Message Tanya', f_social:'Follow', f_tg:'Telegram channel', f_patterns:'Pattern shop',
+  f_copy:'© ti.igrashky · Tanya, Kyiv', f_rights:'Original Ti Cat designs. Copying photos and descriptions is prohibited.',
+  m_h:'How would you like to order?', order:'Order', close:'Close', g_prev:'Previous photo', g_next:'Next photo'
+};
+/* Рядки, які малює скрипт */
+const UI = {
+  uk:{title:"ti.igrashky — в'язані іграшки з характером від Тані", descr:document.querySelector('meta[name=description]').content,
+      cats:{all:'Усі',cats:'Коти',animals:'Інші звірі',keys:'Брелоки й прикраси'}, meta:{cats:'коти',animals:'звірята',keys:'брелоки й прикраси'},
+      photos:'фото →', mk:'майстер-клас', buy:'Купити', order:'Замовити', more:n=>`Показати ще ${n} →`, less:'Згорнути ↑',
+      barToys:'Згорнути іграшки', barMk:'Згорнути майстер-класи', from:'від ', mkName:n=>`Майстер-клас «${n}»`, photo:(n,i)=>`${n}, фото ${i}`,
+      who:'— покупець, з Instagram', rvAlt:'Фото від покупця', pay:'Оплатити карткою', chat:'відкриє чат',
+      hiMk:'Привіт! Хочу купити: ', hiToy:'Привіт! Хочу замовити: ',
+      hintMk:'Таня надішле реквізити, а після оплати PDF прийде на твою пошту. Якщо лист не видно — перевір «Спам».',
+      hintToy:'Таня відповість, чи є іграшка в наявності, і підкаже терміни та доставку.',
+      kit_order:"Набір для в'язання «Котик Ті»", course_order:'Курс «Від новачка до майстра гачка»'},
+  en:{title:'ti.igrashky — handmade crochet toys with character by Tanya', descr:'Original crocheted Ti Cats, turtles, sheep and foxes handmade by Tanya in Kyiv. Ready-made toys shipped worldwide, crochet patterns and a crochet course.',
+      cats:{all:'All',cats:'Cats',animals:'Other animals',keys:'Keychains & ornaments'}, meta:{cats:'cats',animals:'animals',keys:'keychains & ornaments'},
+      photos:'photos →', mk:'pattern', buy:'Buy', order:'Order', more:n=>`Show ${n} more →`, less:'Show less ↑',
+      barToys:'Collapse toys', barMk:'Collapse patterns', from:'from ', mkName:n=>`Pattern “${n}”`, photo:(n,i)=>`${n}, photo ${i}`,
+      who:'— a buyer, on Instagram', rvAlt:'Photo from a buyer', pay:'Pay by card', chat:'opens a chat',
+      hiMk:'Hi! I\'d like to buy: ', hiToy:'Hi! I\'d like to order: ',
+      hintMk:'Tanya will send the payment details, and after payment the PDF will arrive by email. Can\'t find it? Check your Spam folder.',
+      hintToy:'Tanya will let you know whether the toy is in stock, how long it takes and how much shipping to your country costs.',
+      kit_order:'Ti the Cat crochet kit', course_order:'Course “From beginner to crochet master”'}
+};
+const BADGE_EN={'хіт':'bestseller','новий рік':'new year','для новачків':'for beginners'};
+
+let lang='uk';
+const u=k=>UI[lang][k];
+const tr=(p,k)=>(lang==='en'&&p.en&&p.en[k])||p[k];
+const sizeL=s=>lang==='en'?s.replace('см','cm').replace('брелок','keychain').replace('прикраса','ornament').replace('відео','video').replace(/(\d) розміри/,'$1 sizes'):s;
+const badgeL=b=>lang==='en'?(BADGE_EN[b]||b):b;
+const langL=s=>lang==='en'?s.replace('укр','ukr'):s;
+
+document.querySelectorAll('[data-link]').forEach(a=>{const h=LINKS[a.dataset.link]; if(h) a.href=h;});
+const fmt=n=>lang==='en'?'₴'+n.toLocaleString('en-US'):n.toLocaleString('uk-UA').replace(/\s/g,' ')+' ₴';
 const minPrice=p=>Math.min(...p.sizes.map(s=>s[1]));
+const esc=s=>String(s).replace(/"/g,'&quot;');
 
 /* ---- картка товару / МК ---- */
 function card(p,kind){
   let sel=p.def||0;
   const el=document.createElement('article');el.className='prod'+(kind==='mk'?' mk':'');
-  const isCut=p.img.includes('/cut/');
-  el.innerHTML=`<div class="ph${isCut?' cut':''}" style="--bg:${p.bg||(kind==='mk'?'#E5DEFF':'#FFE3CC')}"><img src="${p.img}" alt="${p.name}" loading="lazy">${kind!=='mk'&&p.g?'<span class="more">'+p.g+' фото →</span>':''}${p.badge?`<span class="badge">${p.badge}</span>`:''}${p.lang?`<span class="lang">${p.lang}</span>`:''}</div>
-    <div class="body">${kind==='mk'?'<span class="meta">майстер-клас</span>':''}<h3>${p.name}</h3><div class="desc">${p.desc}</div>
-    ${p.sizes.length>1?`<div class="sizes">${p.sizes.map((s,i)=>`<button class="size${i===sel?' on':''}" data-i="${i}">${s[0]}</button>`).join('')}</div>`:''}
-    <div class="foot"><div class="pr"><small>${p.sizes.length>1?'':p.sizes[0][0]}</small><span class="v">${fmt(p.sizes[sel][1])}</span></div>
-    <button class="btn primary small">${kind==='mk'?'Купити':'Замовити'}</button></div></div>`;
+  const isCut=p.img.includes('/cut/'), name=tr(p,'name');
+  el.innerHTML=`<div class="ph${isCut?' cut':''}" style="--bg:${p.bg||(kind==='mk'?'#E5DEFF':'#FFE3CC')}"><img src="${p.img}" alt="${esc(name)}" loading="lazy">${kind!=='mk'&&p.g?'<span class="more">'+p.g+' '+u('photos')+'</span>':''}${p.badge?`<span class="badge">${badgeL(p.badge)}</span>`:''}${p.lang?`<span class="lang">${langL(p.lang)}</span>`:''}</div>
+    <div class="body">${kind==='mk'?`<span class="meta">${u('mk')}</span>`:''}<h3>${name}</h3><div class="desc">${tr(p,'desc')}</div>
+    ${p.sizes.length>1?`<div class="sizes">${p.sizes.map((s,i)=>`<button class="size${i===sel?' on':''}" data-i="${i}">${sizeL(s[0])}</button>`).join('')}</div>`:''}
+    <div class="foot"><div class="pr"><small>${p.sizes.length>1?'':sizeL(p.sizes[0][0])}</small><span class="v">${fmt(p.sizes[sel][1])}</span></div>
+    <button class="btn primary small">${kind==='mk'?u('buy'):u('order')}</button></div></div>`;
   el.querySelectorAll('.size').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;el.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.v').textContent=fmt(p.sizes[sel][1]);});
   if(kind!=='mk') el.onclick=e=>{if(!e.target.closest('button'))openProduct(p);};
-  el.querySelector('.foot .btn').onclick=()=>openOrder(`${kind==='mk'?'Майстер-клас «'+p.name+'»':p.name}${p.sizes.length>1?' · '+p.sizes[sel][0]:''} — ${fmt(p.sizes[sel][1])}`,p.wfp,kind);
+  el.querySelector('.foot .btn').onclick=()=>openOrder(`${kind==='mk'?u('mkName')(name):name}${p.sizes.length>1?' · '+sizeL(p.sizes[sel][0]):''} — ${fmt(p.sizes[sel][1])}`,p.wfp,kind);
   return el;
 }
 
 /* ---- список з «Показати ще» і плашкою «Згорнути» ---- */
 const lists=[];
-function makeList(gridEl,moreEl,sectionEl,getItems,kind,label){
-  const L={open:false,gridEl,moreEl,sectionEl,label};
+function makeList(gridEl,moreEl,sectionEl,getItems,kind,labelKey){
+  const L={open:false,gridEl,moreEl,sectionEl,labelKey};
   const btn=moreEl.querySelector('button');
   L.render=(animateFrom)=>{
     const items=getItems();
     gridEl.innerHTML='';
     items.slice(0,L.open?items.length:PER_PAGE).forEach((p,i)=>{const c=card(p,kind); if(animateFrom!=null&&i>=animateFrom){c.classList.add('pop');c.style.animationDelay=(i-animateFrom)*60+'ms';} gridEl.appendChild(c);});
     moreEl.hidden=items.length<=PER_PAGE;
-    btn.innerHTML=L.open?'Згорнути ↑':`Показати ще ${items.length-PER_PAGE} →`;
+    btn.innerHTML=L.open?u('less'):u('more')(items.length-PER_PAGE);
     updateBar();
   };
   L.collapse=()=>{L.open=false;L.render();const y=sectionEl.getBoundingClientRect().top+scrollY-80;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});};
@@ -660,7 +801,7 @@ function updateBar(){
     if(g.top<vh*0.55 && m.top>vh-40){barList=L;break;}
   }
   bar.classList.toggle('show',!!barList);
-  if(barList) bar.firstChild.textContent=barList.label;
+  if(barList) bar.firstChild.textContent=u(barList.labelKey);
 }
 bar.onclick=()=>barList&&barList.collapse();
 addEventListener('scroll',updateBar,{passive:true});addEventListener('resize',updateBar);
@@ -669,38 +810,45 @@ addEventListener('scroll',updateBar,{passive:true});addEventListener('resize',up
 let curCat='all';
 const fl=document.getElementById('filters');
 const toys=makeList(document.getElementById('grid'),document.getElementById('toysMore'),document.getElementById('toys'),
-  ()=>PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat),'toy','Згорнути іграшки');
-CATS.forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k==='all'?' on':'');b.textContent=t;
-  b.onclick=()=>{curCat=k;toys.open=false;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));toys.render();};fl.appendChild(b);});
-toys.render();
+  ()=>PRODUCTS.filter(p=>curCat==='all'||p.cat===curCat),'toy','barToys');
+function renderFilters(){
+  fl.innerHTML='';
+  Object.entries(u('cats')).forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k===curCat?' on':'');b.textContent=t;
+    b.onclick=()=>{curCat=k;toys.open=false;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));toys.render();};fl.appendChild(b);});
+}
 
 /* майстер-класи */
-makeList(document.getElementById('mkgrid'),document.getElementById('mkMore'),document.getElementById('learn'),()=>MKS,'mk','Згорнути майстер-класи').render();
+const mks=makeList(document.getElementById('mkgrid'),document.getElementById('mkMore'),document.getElementById('learn'),()=>MKS,'mk','barMk');
 
-/* ---- hero: клік по іграшці відкриває її картку ---- */
+/* ---- hero: підписи з PRODUCTS; клік по іграшці відкриває її картку ---- */
+function renderHero(){
+  document.querySelectorAll('.toy').forEach(t=>{const p=PRODUCTS.find(x=>x.id===t.dataset.id);if(!p)return;
+    t.querySelector('img').alt=tr(p,'name');
+    t.querySelector('.pt').innerHTML=`<b>${tr(p,'short')||tr(p,'name')}</b>${p.sizes.length>1?u('from'):''}${fmt(minPrice(p))}`;});
+}
 document.querySelectorAll('.toy').forEach(t=>t.onclick=()=>{const p=PRODUCTS.find(x=>x.id===t.dataset.id);if(p)openProduct(p);});
 
 /* ---- вікно іграшки: галерея + опис ---- */
 const pm=document.getElementById('pmodal'),gT=document.getElementById('gTrack'),gD=document.getElementById('gDots');
 let pSel=0,pCur=null;
 function openProduct(p){
-  pCur=p;pSel=p.def||0;
+  pCur=p;pSel=p.def||0;const name=tr(p,'name');
   const pics=p.g?Array.from({length:p.g},(_,i)=>`img/g/${p.id}-${i}.jpg`):[p.img];
-  gT.innerHTML=pics.map((u,i)=>`<img src="${u}" alt="${p.name}, фото ${i+1}"${i?' loading="lazy"':''}>`).join('');
+  gT.innerHTML=pics.map((src,i)=>`<img src="${src}" alt="${esc(u('photo')(name,i+1))}"${i?' loading="lazy"':''}>`).join('');
   gT.scrollLeft=0;
   gD.innerHTML=pics.length>1?pics.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
   pm.querySelectorAll('.garr').forEach(b=>b.hidden=pics.length<2);
-  document.getElementById('pMeta').textContent=({cats:'коти',animals:'звірята',keys:'брелоки й прикраси'})[p.cat]||'';
-  document.getElementById('pName').textContent=p.name;
-  document.getElementById('pText').textContent=p.text||p.desc;
+  document.getElementById('pMeta').textContent=u('meta')[p.cat]||'';
+  document.getElementById('pName').textContent=name;
+  document.getElementById('pText').textContent=tr(p,'text')||tr(p,'desc');
   const sz=document.getElementById('pSizes');
-  sz.innerHTML=p.sizes.length>1?p.sizes.map((x,i)=>`<button class="size${i===pSel?' on':''}" data-i="${i}">${x[0]}</button>`).join(''):`<span class="size on">${p.sizes[0][0]}</span>`;
+  sz.innerHTML=p.sizes.length>1?p.sizes.map((x,i)=>`<button class="size${i===pSel?' on':''}" data-i="${i}">${sizeL(x[0])}</button>`).join(''):`<span class="size on">${sizeL(p.sizes[0][0])}</span>`;
   sz.querySelectorAll('button.size').forEach(b=>b.onclick=()=>{pSel=+b.dataset.i;sz.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));pPrice();});
   pPrice();pm.classList.add('open');document.body.style.overflow='hidden';
 }
 function pPrice(){document.getElementById('pPrice').textContent=fmt(pCur.sizes[pSel][1]);}
 function closeProduct(){pm.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('pOrder').onclick=()=>{const p=pCur;closeProduct();openOrder(`${p.name}${p.sizes.length>1?' · '+p.sizes[pSel][0]:''} — ${fmt(p.sizes[pSel][1])}`,p.wfp,'toy');};
+document.getElementById('pOrder').onclick=()=>{const p=pCur;closeProduct();openOrder(`${tr(p,'name')}${p.sizes.length>1?' · '+sizeL(p.sizes[pSel][0]):''} — ${fmt(p.sizes[pSel][1])}`,p.wfp,'toy');};
 pm.addEventListener('click',e=>{if(e.target===pm||e.target.classList.contains('close'))closeProduct();});
 pm.querySelector('.garr.l').onclick=()=>gT.scrollBy({left:-gT.clientWidth});
 pm.querySelector('.garr.r').onclick=()=>{if(gT.scrollLeft+gT.clientWidth>=gT.scrollWidth-5)gT.scrollTo({left:0});else gT.scrollBy({left:gT.clientWidth});};
@@ -708,12 +856,15 @@ gT.addEventListener('scroll',()=>{const i=Math.round(gT.scrollLeft/gT.clientWidt
 addEventListener('keydown',e=>{if(!pm.classList.contains('open'))return;if(e.key==='Escape')closeProduct();if(e.key==='ArrowRight')pm.querySelector('.garr.r').click();if(e.key==='ArrowLeft')pm.querySelector('.garr.l').click();});
 
 /* ---- відгуки: безкінечна карусель (3 копії, тихий перескок у середню) ---- */
-const rt=document.getElementById('rvTrack');let tc=0;
-const rvHtml=REVIEWS.map(r=>`<figure class="rv${r.img?'':' txt rc'+(tc++%4)}">${r.img?`<img src="${r.img}" alt="Фото від покупця" loading="lazy">`:''}<blockquote>${r.t}</blockquote><figcaption class="who">— покупець, з Instagram</figcaption></figure>`).join('');
-rt.innerHTML=rvHtml+rvHtml+rvHtml;
+const rt=document.getElementById('rvTrack');
 const setW=()=>rt.children[REVIEWS.length].offsetLeft-rt.children[0].offsetLeft;
 const jump=x=>{rt.style.scrollBehavior='auto';rt.scrollLeft=x;rt.offsetHeight;rt.style.scrollBehavior='';};
-addEventListener('load',()=>jump(setW()));jump(setW());
+function renderReviews(){
+  let tc=0;
+  const html=REVIEWS.map(r=>`<figure class="rv${r.img?'':' txt rc'+(tc++%4)}">${r.img?`<img src="${r.img}" alt="${u('rvAlt')}" loading="lazy">`:''}<blockquote>${lang==='en'&&r.en||r.t}</blockquote><figcaption class="who">${u('who')}</figcaption></figure>`).join('');
+  rt.innerHTML=html+html+html;jump(setW());
+}
+addEventListener('load',()=>jump(setW()));
 let rvT;rt.addEventListener('scroll',()=>{clearTimeout(rvT);rvT=setTimeout(()=>{const w=setW();
   if(rt.scrollLeft<w*0.5)jump(rt.scrollLeft+w);else if(rt.scrollLeft>w*1.5)jump(rt.scrollLeft-w);},120);},{passive:true});
 const step=()=>rt.firstElementChild.getBoundingClientRect().width+20;
@@ -727,22 +878,41 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{if(!
 const modal=document.getElementById('modal');
 function openOrder(what,wfp,kind){
   document.getElementById('mWhat').textContent=what;
-  const msg=encodeURIComponent('Привіт! Хочу '+(kind==='mk'?'купити: ':'замовити: ')+what);
+  const msg=encodeURIComponent((kind==='mk'?u('hiMk'):u('hiToy'))+what);
   const opts=[];
-  if(wfp) opts.push(`<a class="pay" href="${wfp}" target="_blank" rel="noopener">Оплатити карткою <span>WayForPay</span></a>`);
-  opts.push(`<a href="${LINKS['telegram-dm']}?text=${msg}" target="_blank" rel="noopener">Telegram <span>відкриє чат</span></a>`);
+  if(wfp) opts.push(`<a class="pay" href="${wfp}" target="_blank" rel="noopener">${u('pay')} <span>WayForPay</span></a>`);
+  opts.push(`<a href="${LINKS['telegram-dm']}?text=${msg}" target="_blank" rel="noopener">Telegram <span>${u('chat')}</span></a>`);
   opts.push(`<a href="${LINKS['instagram-dm']}" target="_blank" rel="noopener">Instagram Direct <span>@ti.igrashky</span></a>`);
   opts.push(`<a href="${LINKS.viber}">Viber <span>+380 93 767 00 43</span></a>`);
   document.getElementById('mOpts').innerHTML=opts.join('');
-  document.getElementById('mHint').textContent=kind==='mk'
-    ?'Таня надішле реквізити, а після оплати PDF прийде на твою пошту. Якщо лист не видно — перевір «Спам».'
-    :'Таня відповість, чи є іграшка в наявності, і підкаже терміни та доставку.';
+  document.getElementById('mHint').textContent=kind==='mk'?u('hintMk'):u('hintToy');
   modal.classList.add('open');
 }
-document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>openOrder(b.dataset.order));
+document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>openOrder(u(b.dataset.order)));
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('close'))modal.classList.remove('open');});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
 const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* ---- перемикач мови ---- */
+const tEls=[...document.querySelectorAll('[data-t]')];tEls.forEach(el=>el._uk=el.innerHTML);
+const aEls=[...document.querySelectorAll('[data-ta]')];aEls.forEach(el=>{const [a]=el.dataset.ta.split(':');el._uk=el.getAttribute(a);});
+function setLang(l,save){
+  lang=l==='en'?'en':'uk';
+  document.documentElement.lang=lang;
+  document.title=u('title');document.querySelector('meta[name=description]').content=u('descr');
+  tEls.forEach(el=>{const v=lang==='en'?EN[el.dataset.t]:el._uk; if(v!=null) el.innerHTML=v;});
+  aEls.forEach(el=>{const [a,k]=el.dataset.ta.split(':');el.setAttribute(a,lang==='en'?EN[k]:el._uk);});
+  document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  renderFilters();toys.render();mks.render();renderHero();renderReviews();
+  if(save){try{localStorage.setItem('lang',lang);}catch(e){}
+    const q=new URL(location);q.searchParams.set('lang',lang);history.replaceState(null,'',q);}
+}
+document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
+/* мова: ?lang=en у посиланні → збережений вибір → мова браузера (українська/російська → UA, інакше EN) */
+(()=>{let l=new URLSearchParams(location.search).get('lang');
+  if(!l){try{l=localStorage.getItem('lang');}catch(e){}}
+  if(!l) l=(navigator.languages||[navigator.language]).some(x=>/^(uk|ru)/i.test(x||''))?'uk':'en';
+  setLang(l);})();
 </script>
 </body>
 </html>
