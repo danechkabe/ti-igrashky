@@ -313,7 +313,6 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
     </nav>
     <div class="hright">
       <div class="lng" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-      <a class="tg-pill" data-link="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.8 12.9 2.2 11.5c-1-.3-1-1 .2-1.5l18.1-7c.8-.3 1.6.2 1.4 1.3z"/></svg><span data-t="tg_pill">Telegram<span class="long">-канал</span></span></a>
     </div>
   </div>
 </header>
@@ -812,6 +811,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{if(!
 /* ---- замовлення ---- */
 const modal=document.getElementById('modal');
 function openOrder(what,wfp,kind){
+  if(lang==='en'&&kind==='mk'){
+    document.getElementById('mWhat').textContent=what;
+    document.getElementById('mOpts').innerHTML=`<a class="pay" href="${LINKS.patterns}" target="_blank" rel="noopener">Buy in the pattern shop <span>WayForPay</span></a>`;
+    document.getElementById('mHint').textContent='Pick this pattern in Tanya\'s shop and pay by card. The PDF arrives by email automatically right after payment.';
+    modal.classList.add('open');return;
+  }
   document.getElementById('mWhat').textContent=what;
   const msg=encodeURIComponent((kind==='mk'?u('hiMk'):u('hiToy'))+what);
   const opts=[];
@@ -849,7 +854,7 @@ document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>setLang(b.data
 /* мова: ?lang=en у посиланні → збережений вибір → мова браузера (українська/російська → UA, інакше EN) */
 (()=>{let l=new URLSearchParams(location.search).get('lang');
   if(!l){try{l=localStorage.getItem('lang');}catch(e){}}
-  if(!l) l=(navigator.languages||[navigator.language]).some(x=>/^(uk|ru)/i.test(x||''))?'uk':'en';
+  if(!l) l='en';
   setLang(l);})();
 </script>
 </body>
