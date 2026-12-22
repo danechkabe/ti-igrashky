@@ -51,9 +51,9 @@ nav.main a{opacity:.8}nav.main a:hover{opacity:1;color:var(--orange)}
 .soc a.vb path.h{fill:#7360F2}.soc a.wa path.h{fill:#25D366}
 .soc a.tel{font-weight:700;font-size:14px;white-space:nowrap;margin-left:4px}
 .soc a.tel:hover{color:var(--orange)}
-@media (min-width:761px) and (max-width:1250px){nav.main{gap:14px;font-size:14px}}
-@media (min-width:761px) and (max-width:1250px){.soc a.tel{display:none}.hbar .logo{margin-right:14px}}
-@media (min-width:1251px){html[lang="uk"] nav.main{gap:22px}}
+.mphone{display:none}
+@media (min-width:761px){.soc{display:none!important}}
+@media (max-width:760px){.mphone:not([hidden]){display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;margin:2px 0 12px;color:var(--ink)}.mphone svg{width:20px;height:20px;fill:var(--orange)}}
 .lng{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .lng button{border:0;background:transparent;font-family:Unbounded;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer;color:var(--ink);letter-spacing:.5px}
 .lng button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -347,6 +347,7 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
     <div>
       <h1 data-t="h1">Іграшки<br><span class="nw">з характер<span class="o">ом</span></span></h1>
       <div class="script" data-t="script">…і характерні іграшки</div>
+      <a class="mphone" data-only="uk" href="tel:+380937670043"><svg viewBox="0 0 24 24"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg>+380 93 767 00 43</a>
       <p class="lead" data-t="lead">Авторські в'язані коти, черепахи, лисички від Тані. Забери готового друга з доставкою за 1–2 дні — або зв'яжи такого самого за моїм майстер-класом.</p>
       <div class="cta">
         <a class="btn primary" href="#toys" data-t="cta_toys">Обрати іграшку →</a>
