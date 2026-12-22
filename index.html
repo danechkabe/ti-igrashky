@@ -40,6 +40,20 @@ nav.main a{opacity:.8}nav.main a:hover{opacity:1;color:var(--orange)}
 .tg-pill svg{width:16px;height:16px;flex:none}
 
 .hright{display:flex;align-items:center;gap:12px}
+.soc{display:flex;align-items:center;gap:7px}
+.soc a.ic{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.soc a.ic:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.soc a.ig{background:linear-gradient(45deg,#F9A03F,#E1306C 55%,#7B3FBF)}
+.soc a.tgm{background:#27A7E7}
+.soc a.vb{background:#7360F2}
+.soc a.wa{background:#25D366}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.soc a.vb path.h{fill:#7360F2}.soc a.wa path.h{fill:#25D366}
+.soc a.tel{font-weight:700;font-size:14px;white-space:nowrap;margin-left:4px}
+.soc a.tel:hover{color:var(--orange)}
+@media (min-width:761px) and (max-width:1250px){nav.main{gap:14px;font-size:14px}}
+@media (min-width:761px) and (max-width:1250px){.soc a.tel{display:none}.hbar .logo{margin-right:14px}}
+@media (min-width:1251px){html[lang="uk"] nav.main{gap:22px}}
 .lng{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .lng button{border:0;background:transparent;font-family:Unbounded;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer;color:var(--ink);letter-spacing:.5px}
 .lng button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -266,6 +280,7 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
+  .soc{gap:4px} .soc a.ic{width:27px;height:27px} .soc svg{width:15px;height:15px} .soc a.tel{display:none} .hbar .logo{font-size:15px!important} .mini-eyes{display:none} .hright{gap:6px}
   .hbar{height:64px} nav.main{display:none} .tg-pill{padding:9px 13px;font-size:13px} .hright{gap:8px} .lng button{padding:7px 8px;font-size:11px}
   .trust b{white-space:nowrap}
   @media (max-width:420px){.tg-pill>span{display:none}.tg-pill{padding:10px}.logo{font-size:18px}} .tg-pill .long{display:none} .logo{font-size:20px}
@@ -314,6 +329,13 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
       <a href="#toys" data-t="nav_toys">Іграшки</a><a href="#learn" data-t="nav_learn">Майстер-класи</a><a href="#kits" data-t="nav_kits" data-only="uk">Набори й курс</a><a href="#reviews" data-t="nav_reviews">Відгуки</a><a href="#about" data-t="nav_about">Про Таню</a><a href="#faq" data-t="nav_faq">Доставка</a>
     </nav>
     <div class="hright">
+      <div class="soc" data-only="uk">
+        <a class="ic ig" data-link="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.300a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a>
+        <a class="ic tgm" data-link="telegram-dm" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M20.600 4.200 3 11c-.8.300-.8 1.200 0 1.400l4.400 1.400 1.700 5.300c.2.600.9.700 1.300.3l2.400-2.100 4.500 3.300c.6.400 1.300.100 1.500-.6L21.900 5.400c.2-.9-.5-1.500-1.300-1.200zM9.500 13.300l8.200-5-6.300 6.200-.3 3.100z"/></svg></a>
+        <a class="ic vb" data-link="viber" href="#" aria-label="Viber"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path class="h" d="M9 8c0 4 3 7 7 7l1-1.500-2.200-1.200-1 .9c-1-.4-2-1.400-2.400-2.400l.9-1z"/></svg></a>
+        <a class="ic wa" data-link="whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path class="h" d="M9 8c0 4 3 7 7 7l1-1.500-2.200-1.200-1 .9c-1-.4-2-1.400-2.400-2.400l.9-1z"/></svg></a>
+        <a class="tel" href="tel:+380937670043">+380 93 767 00 43</a>
+      </div>
       <div class="lng" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     </div>
   </div>
