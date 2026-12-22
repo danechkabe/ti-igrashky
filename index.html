@@ -254,6 +254,7 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 .prod .ph.cut{background:var(--bg,#FFE3CC)}
 .prod .ph.cut img{object-fit:contain;padding:14px;filter:drop-shadow(0 14px 12px rgba(60,35,10,.22));transition:transform .25s}
 .prod:hover .ph.cut img{transform:scale(1.05) rotate(-2deg)}
+.prod .ph.cut img[src$="minicat.jpg"]{filter:none;mix-blend-mode:multiply}  /* фото на білому тлі: біле зливається з фоном картки */
 .prod .more{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;padding:6px 10px;border-radius:10px}
 
 /* відгуки */
@@ -571,7 +572,7 @@ const PRODUCTS = [
    sizes:[['~25 см',900]],
    en:{name:'Beggie the Hippo', short:'Beggie', desc:'A chubby little hippo, ~25 cm.',
    text:'Beggie the Hippo 😍\n\nChubby, ~25 cm, with tiny ears. Perfect for hugs.\n\nWant to make one yourself? There\'s a pattern 😉'}},  // ← на англ. нема, поки нема ціни в $ (додати en.sizes)
-  {id:'minicat', cat:'cats', name:'Міні-котик Ті', short:'Міні-котик', img:'img/g/minicat-0.jpg', g:2, badge:'Limited Edition',
+  {id:'minicat', cat:'cats', name:'Міні-котик Ті', short:'Міні-котик', img:'img/cut/minicat.jpg', g:2, badge:'Limited Edition',
    desc:'Малюк-версія Котика Ті, 10–12 см. Лише 4 штуки.',
    text:'Міні-котик Ті — малюк-версія мого авторського кота 🧡\n\nВсього 10–12 см: легко вміщається в долоні, їздить із тобою в сумці й гріє душу. Така ж характерна мордочка, очі на безпечному кріпленні й довгі лапки-помпони.\n\nLimited Edition — лише 4 штуки, і кожен трохи інший: рудий, помаранчевий, сірий і теракотовий 😻',
    sizes:[['10–12 см',500]], def:0}  // тільки укр. (нема en)
