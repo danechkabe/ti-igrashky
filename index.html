@@ -851,13 +851,11 @@ function setLang(l,save){
   document.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==lang);
   document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   renderFilters();toys.render();mks.render();renderHero();renderReviews();
-  if(save){try{localStorage.setItem('lang',lang);}catch(e){}
-    const q=new URL(location);q.searchParams.set('lang',lang);history.replaceState(null,'',q);}
+
 }
 document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
-/* мова: ?lang=en у посиланні → збережений вибір → мова браузера (українська/російська → UA, інакше EN) */
+/* мова: завжди англійська; українська — перемикачем або посиланням ?lang=uk */
 (()=>{let l=new URLSearchParams(location.search).get('lang');
-  if(!l){try{l=localStorage.getItem('lang');}catch(e){}}
   if(!l) l='en';
   setLang(l);})();
 </script>
