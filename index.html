@@ -176,6 +176,8 @@ footer .bottom{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,25
 .mbox .opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .mbox .opts a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:16px;background:#fff;font-weight:800;font-size:16px}
 .mbox .opts a.pay{background:var(--orange);color:#fff}
+.mbox .opts a.pp{background:#0070E0;color:#fff}
+.mbox .pp-note{font-size:13.5px;line-height:1.45;background:#FFF1BF;border-radius:12px;padding:10px 12px}
 .mbox .opts a span{opacity:.6;font-weight:600;font-size:14px}
 .mbox .close{position:absolute;right:18px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
 .mbox .hint{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5}
@@ -496,6 +498,7 @@ const LINKS = {
   whatsapp:     'https://wa.me/380937670043',            // англійська сторінка
   youtube:      'https://www.youtube.com/@ti.igrashky',
   patterns:     'https://tiigrashkypattern.wayforpay.shop/',  // англ. магазин МК (тільки посилання в підвалі)
+  paypal:       'gingerrrstarrr@gmail.com',  // email PayPal Тані — кнопка PayPal у МК на англ. сторінці
   wfp:          ''   // ← загальне посилання WayForPay; коли буде — у вікні замовлення з'явиться «Оплатити карткою»
 };
 /* Іграшки. Перші 4 видно одразу, решта — за «Показати ще».
@@ -703,7 +706,7 @@ function card(p,kind){
     <button class="btn primary small">${kind==='mk'?u('buy'):u('order')}</button></div></div>`;
   el.querySelectorAll('.size').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;el.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.v').textContent=fmt(p.sizes[sel][1]);});
   el.onclick=e=>{if(!e.target.closest('button'))openProduct(p,kind);};
-  el.querySelector('.foot .btn').onclick=()=>openOrder(`${kind==='mk'?u('mkName')(name):name}${p.sizes.length>1?' · '+sizeL(p.sizes[sel][0]):''} — ${fmt(p.sizes[sel][1])}`,p.wfp,kind);
+  el.querySelector('.foot .btn').onclick=()=>openOrder(`${kind==='mk'?u('mkName')(name):name}${p.sizes.length>1?' · '+sizeL(p.sizes[sel][0]):''} — ${fmt(p.sizes[sel][1])}`,p.wfp,kind,p.sizes[sel][1]);
   return el;
 }
 
@@ -782,7 +785,7 @@ function openProduct(p,kind){
 }
 function pPrice(){document.getElementById('pPrice').textContent=fmt(pCur.sizes[pSel][1]);}
 function closeProduct(){pm.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('pOrder').onclick=()=>{const p=pCur,n=tr(p,'name');closeProduct();openOrder(`${pKind==='mk'?u('mkName')(n):n}${p.sizes.length>1?' · '+sizeL(p.sizes[pSel][0]):''} — ${fmt(p.sizes[pSel][1])}`,p.wfp,pKind);};
+document.getElementById('pOrder').onclick=()=>{const p=pCur,n=tr(p,'name');closeProduct();openOrder(`${pKind==='mk'?u('mkName')(n):n}${p.sizes.length>1?' · '+sizeL(p.sizes[pSel][0]):''} — ${fmt(p.sizes[pSel][1])}`,p.wfp,pKind,p.sizes[pSel][1]);};
 pm.addEventListener('click',e=>{if(e.target===pm||e.target.classList.contains('close'))closeProduct();});
 pm.querySelector('.garr.l').onclick=()=>gT.scrollBy({left:-gT.clientWidth});
 pm.querySelector('.garr.r').onclick=()=>{if(gT.scrollLeft+gT.clientWidth>=gT.scrollWidth-5)gT.scrollTo({left:0});else gT.scrollBy({left:gT.clientWidth});};
@@ -810,11 +813,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{if(!
 
 /* ---- замовлення ---- */
 const modal=document.getElementById('modal');
-function openOrder(what,wfp,kind){
+function openOrder(what,wfp,kind,amount){
   if(lang==='en'&&kind==='mk'){
     document.getElementById('mWhat').textContent=what;
-    document.getElementById('mOpts').innerHTML=`<a class="pay" href="${LINKS.patterns}" target="_blank" rel="noopener">Buy in the pattern shop <span>WayForPay</span></a>`;
-    document.getElementById('mHint').textContent='Pick this pattern in Tanya\'s shop and pay by card. The PDF arrives by email automatically right after payment.';
+    const pp=LINKS.paypal?`<a class="pp" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(LINKS.paypal)}&amount=${amount}&currency_code=USD&item_name=${encodeURIComponent(what)}&no_shipping=1" target="_blank" rel="noopener">Pay with PayPal <span>$${amount}</span></a><p class="pp-note">⚠️ PayPal: in the payment note, write <b>your email</b> and the pattern name. Tanya will send the PDF there.</p>`:'';
+    document.getElementById('mOpts').innerHTML=`<a class="pay" href="${LINKS.patterns}" target="_blank" rel="noopener">Pay by card <span>WayForPay</span></a>`+pp;
+    document.getElementById('mHint').textContent=LINKS.paypal?'Card (WayForPay): pick this pattern in Tanya\'s shop, and the PDF arrives by email automatically.':'Pick this pattern in Tanya\'s shop and pay by card. The PDF arrives by email automatically right after payment.';
     modal.classList.add('open');return;
   }
   document.getElementById('mWhat').textContent=what;
