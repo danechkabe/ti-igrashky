@@ -882,9 +882,9 @@ function setLang(l,save){
 
 }
 document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
-/* мова: завжди англійська; українська — перемикачем або посиланням ?lang=uk */
+/* мова: за мовою браузера (українська → uk, інакше en); ?lang=uk / ?lang=en мають перевагу */
 (()=>{let l=new URLSearchParams(location.search).get('lang');
-  if(!l) l='en';
+  if(!l) l=/^uk\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'uk':'en';
   setLang(l);})();
 </script>
 </body>
